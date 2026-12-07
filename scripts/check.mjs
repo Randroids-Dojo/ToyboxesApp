@@ -178,7 +178,7 @@ const badge =
   /<a class="play-link" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=app\.toyboxes\.keepsies&amp;[^"]*" aria-label="Get Keepsies on Google Play"><img src="\/assets\/google-play-badge\.png" width="646" height="250" alt="Get it on Google Play"><\/a>/;
 for (const path of ["/", "/games/keepsies/"]) {
   const html = await load(path);
-  assert(html.includes('<a class="k-play" href="https://keepsies.toyboxes.app/">Play now</a>'), `${path}: Play now link`);
+  assert(html.includes('<a class="k-play" href="https://keepsies.toyboxes.app/?utm_source=toyboxes.app&amp;utm_medium=referral&amp;utm_campaign=storefront-web">Play now</a>'), `${path}: Play now link, tagged for Keepsies' counts`);
   assert(badge.test(html), `${path}: Google Play badge for Keepsies`);
   assert(!/coming soon/i.test(html), `${path}: Keepsies is out, not coming soon`);
   // Toyboxes games are paid for once. No page calls Keepsies free.
@@ -190,7 +190,7 @@ for (const path of [...routes, "/games/keepsies/joined/", "/games/keepsies/try-a
 for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   const html = await load(path);
   assert(html.includes('<meta name="robots" content="noindex">'), `${path}: noindex`);
-  assert(html.includes('href="https://keepsies.toyboxes.app/"'), `${path}: leads to the game`);
+  assert(html.includes('href="https://keepsies.toyboxes.app/?utm_source=toyboxes.app&amp;utm_medium=referral&amp;utm_campaign=storefront-web"'), `${path}: leads to the game`);
   assert(!(await load("/sitemap.xml")).includes(path), `${path}: not in the sitemap`);
 }
 assert(

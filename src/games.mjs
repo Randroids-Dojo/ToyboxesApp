@@ -176,6 +176,9 @@ export const keepsies = {
   fullName: "Keepsies: Collect & Battle",
   package: "app.toyboxes.keepsies",
   browser: "https://keepsies.toyboxes.app/",
+  // What the Play now links open: the game, tagged so Keepsies can count visits
+  // from this site (Measurement's ledger/utm-convention.md). Placement only.
+  play: "https://keepsies.toyboxes.app/?utm_source=toyboxes.app&utm_medium=referral&utm_campaign=storefront-web",
   genre: "Collectible card game",
   title: "Keepsies: A Card Game Played for Keeps | Toyboxes",
   description:
