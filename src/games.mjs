@@ -21,6 +21,8 @@ export const games = [
       "A red-tailed jet locks onto the lead scout at the entrance to a sea-cliff canyon in Joker’s Run.",
     browser: "https://jokers-run.toyboxes.app/",
     privacy: "https://jokers-run.toyboxes.app/privacy.html",
+    // What the linked policy says it covers. It names only the Android game.
+    privacyCovers: "the Android game",
     controls:
       "Landscape touch controls, optional tilt steering, keyboard and controller support.",
     facts: ["Single player", "One replayable mission", "Offline play"],
@@ -92,6 +94,8 @@ export const games = [
       "Quaver, a little musical note, beside a metronome on the grassy 3D Stage in Perspective Opus.",
     browser: "https://perspective-opus.toyboxes.app/",
     privacy: "https://perspective-opus.toyboxes.app/privacy.html",
+    // What the linked policy says it covers: "for Android and the web".
+    privacyCovers: "Android and the web",
     controls:
       "Touch, keyboard and controller support. Switch perspective at any moment, including in mid-air.",
     facts: ["Six musical movements", "42 lost notes", "Offline play"],

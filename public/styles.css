@@ -205,6 +205,8 @@ main:focus {
   font-size: 14px;
   font-weight: 650;
   margin-top: 12px;
+  text-wrap: balance;
+  text-align: center;
 }
 .section-heading {
   display: flex;

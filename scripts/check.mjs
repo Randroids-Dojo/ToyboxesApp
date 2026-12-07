@@ -167,7 +167,7 @@ if (!base) {
   for (const name of await readdir("dist", { recursive: true })) {
     const file = `dist/${name.replaceAll("\\", "/")}`;
     if (!/\.(html|js|css|xml|txt|json|svg)$/.test(file)) continue;
-    const hosts = (await readFile(file, "utf8")).match(/[a-z0-9-]+\.vercel\.app/g) ?? [];
+    const hosts = (await readFile(file, "utf8")).match(/[a-z0-9-]+\.vercel\.app/gi) ?? [];
     assert.deepEqual(hosts, [], `${file} links a vercel.app address instead of its toyboxes.app one`);
   }
   console.log("PASS web versions linked on toyboxes.app, not vercel.app");
