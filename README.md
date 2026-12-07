@@ -1,6 +1,8 @@
 # Toyboxes App
 
-The mobile games homepage at **https://toyboxes.app**. Published by Toyboxes / Randroid LLC.
+The home of Toyboxes games at **https://toyboxes.app**, for every version of each game: web, Android and, once the Apple account is approved, iOS. Published by Toyboxes / Randroid LLC.
+
+Web versions live on toyboxes.app subdomains: https://keepsies.toyboxes.app, https://jokers-run.toyboxes.app and https://perspective-opus.toyboxes.app. Their older vercel.app addresses still work, because existing Google Play listings link to them.
 
 - [Joker's Run](https://toyboxes.app/games/jokers-run/): offline arcade air combat for Android, built around one replayable mission.
 - [Perspective Opus](https://toyboxes.app/games/perspective-opus/): a musical puzzle platformer with seamless 2D/3D switching.

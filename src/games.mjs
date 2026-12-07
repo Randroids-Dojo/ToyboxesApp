@@ -7,20 +7,20 @@ export const games = [
     name: "Joker’s Run",
     package: "app.toyboxes.jokersrun",
     genre: "Arcade air combat",
-    title: "Joker’s Run: Offline Arcade Air Combat for Android | Toyboxes",
+    title: "Joker’s Run: Arcade Air Combat for Android and the Web | Toyboxes",
     description:
-      "Launch from a carrier, chase scouts through a canyon and take on an enemy ace. Joker’s Run is offline arcade air combat for Android. No ads or in-app purchases.",
+      "Launch from a carrier, chase scouts through a canyon and take on an enemy ace. Play Joker’s Run in your web browser or offline on Android. No ads or in-app purchases.",
     hook: "One mission. Make it your best run.",
     summary:
       "Launch from a carrier. Chase enemy scouts through a canyon. Take on an ace in one replayable, score-driven flight mission.",
     intro:
-      "Joker’s Run is a single-player arcade air combat game for Android, built around one replayable mission. Fly offline with touch controls, line up your guns and missiles, and keep the enemy from revealing your fleet’s position.",
+      "Joker’s Run is a single-player arcade air combat game built around one replayable mission. Play it in your web browser, or offline on Android with touch controls. Line up your guns and missiles, and keep the enemy from revealing your fleet’s position.",
     icon: "icon-512.png",
     cover: "canyon-chase",
     coverAlt:
       "A red-tailed jet locks onto the lead scout at the entrance to a sea-cliff canyon in Joker’s Run.",
-    browser: "https://jokers-run-arcade.vercel.app/",
-    privacy: "https://jokers-run-arcade.vercel.app/privacy.html",
+    browser: "https://jokers-run.toyboxes.app/",
+    privacy: "https://jokers-run.toyboxes.app/privacy.html",
     controls:
       "Landscape touch controls, optional tilt steering, keyboard and controller support.",
     facts: ["Single player", "One replayable mission", "Offline play"],
@@ -78,20 +78,20 @@ export const games = [
     name: "Perspective Opus",
     package: "app.toyboxes.perspectiveopus",
     genre: "2D/3D puzzle platformer",
-    title: "Perspective Opus: 2D/3D Puzzle Platformer for Android | Toyboxes",
+    title: "Perspective Opus: 2D/3D Puzzle Platformer for Android and the Web | Toyboxes",
     description:
-      "Switch between a hand-inked 2D world and a 3D stage to solve musical puzzles. Explore six movements in Perspective Opus for Android. No ads or in-app purchases.",
+      "Switch between a hand-inked 2D world and a 3D stage to solve musical puzzles. Explore six movements in Perspective Opus, on Android or in your web browser. No ads or in-app purchases.",
     hook: "Change your view. Find your way.",
     summary:
       "Turn a hand-inked page into a 3D stage. Find a new path through musical puzzles and bring a scattered symphony back to life.",
     intro:
-      "Perspective Opus is a musical puzzle platformer for Android. Switch between 2D and 3D at any moment, even mid-jump, to find paths that only exist from another perspective. Guide Quaver, a little lost note, through six movements and restore a symphony.",
+      "Perspective Opus is a musical puzzle platformer for Android and the web. Switch between 2D and 3D at any moment, even mid-jump, to find paths that only exist from another perspective. Guide Quaver, a little lost note, through six movements and restore a symphony.",
     icon: "icon-512.webp",
     cover: "phone-01-overture-stage",
     coverAlt:
       "Quaver, a little musical note, beside a metronome on the grassy 3D Stage in Perspective Opus.",
-    browser: "https://perspective-opus.vercel.app/",
-    privacy: "https://perspective-opus.vercel.app/privacy.html",
+    browser: "https://perspective-opus.toyboxes.app/",
+    privacy: "https://perspective-opus.toyboxes.app/privacy.html",
     controls:
       "Touch, keyboard and controller support. Switch perspective at any moment, including in mid-air.",
     facts: ["Six musical movements", "42 lost notes", "Offline play"],

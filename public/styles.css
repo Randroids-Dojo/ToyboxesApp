@@ -319,6 +319,12 @@ main:focus {
   font-weight: 700;
   font-size: 16px;
 }
+.card-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
 .about-strip {
   margin-top: 80px;
   display: grid;
@@ -732,6 +738,9 @@ main:focus {
     flex-wrap: wrap;
     row-gap: 16px;
   }
+  .card-links {
+    align-items: flex-start;
+  }
   .card-copy > p {
     min-height: 108px;
   }
@@ -829,6 +838,9 @@ main:focus {
   }
   .card-actions {
     flex-wrap: nowrap;
+  }
+  .card-links {
+    align-items: flex-end;
   }
   .game-identity h3 {
     font-size: 32px;
@@ -1027,6 +1039,9 @@ main:focus {
   .card-actions {
     flex-wrap: wrap;
     gap: 14px;
+  }
+  .card-links {
+    align-items: flex-start;
   }
   .card-copy > p {
     font-size: 17px;
