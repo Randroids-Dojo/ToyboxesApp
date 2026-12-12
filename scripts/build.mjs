@@ -18,7 +18,7 @@ const photo = (
   alt,
   { eager = false, sizes = "(min-width: 850px) 560px, 100vw" } = {},
 ) =>
-  `<img src="${asset(g, `${file}-960.webp`)}" srcset="${asset(g, `${file}-960.webp`)} 960w, ${asset(g, `${file}.webp`)} 1920w" sizes="${sizes}" width="1920" height="1080" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
+  `<img src="${asset(g, `${file}-960.webp`)}" srcset="${asset(g, `${file}-960.webp`)} 960w, ${asset(g, `${file}-1280.webp`)} 1280w, ${asset(g, `${file}.webp`)} 1920w" sizes="${sizes}" width="1920" height="1080" alt="${esc(alt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`;
 const play = (g, placement) =>
   `<a class="play-link" href="${esc(playUrl(g, placement))}" aria-label="Get ${esc(g.name)} on Google Play"><img src="/assets/google-play-badge.png" width="646" height="250" alt="Get it on Google Play"></a>`;
 /* Keepsies: out now, so its pages lead to the game on the web and on Google Play. */

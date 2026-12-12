@@ -98,6 +98,12 @@ for (const path of routes) {
         /\swidth="\d+"/.test(tag) && /\sheight="\d+"/.test(tag),
         `${path}: image dimensions`,
       );
+      for (const candidate of attribute(tag, "srcset").split(",")) {
+        const url = candidate.trim().split(/\s+/)[0];
+        if (!url.startsWith("/")) continue;
+        await access(resolve(`dist${url}`));
+        assets.add(url);
+      }
     }
     const href = attribute(tag, "href") || attribute(tag, "src");
     if (!href) continue;
