@@ -34,7 +34,7 @@ Images come from `PerspectiveOpusAndroid/docs/store/`, matching the released nat
 | phone-03-nocturne-score.png | 077cd249ecc55bcb60d3eec4157c1f6d2604cda637577c0cb2ecc209ced0a9d2 |
 | phone-04-finale-stage.png | fb030a6a2b0d00306d1a3c149f329647808d06e9dd16bf9d33a7d2b18100e2da |
 
-Full images are encoded as WebP at quality 86. The `-960.webp` images for both games are 960-pixel-wide derivatives at quality 82, produced with `cwebp`. Their composition and content are unchanged. Captions and alt text describe the displayed scene.
+Full images are encoded as WebP at quality 86. The `-960.webp` and `-1280.webp` images for both games are 960- and 1280-pixel-wide derivatives of the full 1920x1080 image at quality 82, produced with `cwebp -q 82 -resize 960 540` and `cwebp -q 82 -resize 1280 720`. The 1280-pixel files (added December 12, 2026) keep phones at device scale 3 from downloading the full image. Their composition and content are unchanged. Captions and alt text describe the displayed scene.
 
 ## Keepsies
 
