@@ -34,7 +34,7 @@ Open http://localhost:5218. Rebuild after editing templates or content. `npm run
 - `docs/ASSETS.md`: image provenance and licenses.
 - `docs/DISCOVERY.md`: discovery setup and measurement follow-up.
 
-Do not add a game to the catalog until its package identity, public listing, claims, screenshots and support details are verified. Keep prices on Google Play so regional pricing stays accurate.
+Do not add a game to the catalog until its package identity, public listing, claims, screenshots and support details are verified. Keep prices on Google Play so regional pricing stays accurate. The one exception is a Play sale: `keepsies.sale` in `src/games.mjs` puts a US price line (with "Local prices vary.") and a sale-tagged Play link above Keepsies' badge on the home page and the Keepsies page, switching to the full price at `ends`.
 
 ## Keepsies waitlist
 
