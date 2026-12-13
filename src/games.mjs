@@ -186,7 +186,7 @@ export const keepsies = {
   sale: {
     play: "https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26",
     ends: "2026-12-28T08:00:00Z",
-    line: "US $1.00 on Google Play through Dec 27. Local prices vary.",
+    line: "US $1.00 on Google Play through Dec 27 (usually US $4.99). Local prices vary.",
     after: "US $4.99 on Google Play. Local prices vary.",
   },
   genre: "Collectible card game",

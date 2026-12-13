@@ -203,7 +203,7 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
 // until the end of Dec 27 Pacific, the full price after) and a text link to the listing tagged for the sale.
 {
   const ends = "2026-12-28T08:00:00Z";
-  const sale = "US $1.00 on Google Play through Dec 27. Local prices vary.";
+  const sale = "US $1.00 on Google Play through Dec 27 (usually US $4.99). Local prices vary.";
   const after = "US $4.99 on Google Play. Local prices vary.";
   const link = '<a class="k-sale-link" href="https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&amp;referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26">Get Keepsies on Google Play</a>';
   for (const path of ["/", "/games/keepsies/"]) {
