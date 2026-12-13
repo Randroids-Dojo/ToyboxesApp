@@ -37,7 +37,20 @@ const kActions = (placement) =>
   `<div class="k-actions"><a class="k-play" href="${esc(K.play)}">Play now</a>${play(K, placement)}</div>`;
 const kFacts = `<ul class="k-facts">${K.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`;
 const keepsiesBand = () =>
-  `<section class="keepsies-band wrap" id="keepsies" aria-labelledby="keepsies-heading"><div class="k-head"><p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">New from Toyboxes</p><h2 id="keepsies-heading"><a href="${kPath}">Keepsies</a></h2><p class="k-hook">${esc(K.hook)}</p></div>${cardFan({ eager: true })}<div class="k-body"><p class="k-lines">Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>${kFacts}${kActions("home")}<p class="k-links"><a class="k-inside" href="${kPath}">See what’s inside Keepsies</a><a class="k-inside" href="${kPath}#music-video">Watch the music video</a></p></div></section>`;
+  `<section class="keepsies-band wrap" id="keepsies" aria-labelledby="keepsies-heading">
+    <div class="k-head">
+      <p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">New from Toyboxes</p>
+      <h2 id="keepsies-heading"><a href="${kPath}">Keepsies</a></h2>
+    </div>
+    ${cardFan({ eager: true })}
+    <div class="k-body">
+      <p class="k-hook">${esc(K.hook)}</p>
+      ${kActions("home")}
+      <p class="k-lines">Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>
+      ${kFacts}
+      <p class="k-links"><a class="k-inside" href="${kPath}">See what’s inside Keepsies</a><a class="k-inside" href="${kPath}#music-video">Watch the music video</a></p>
+    </div>
+  </section>`;
 /**
  * The launch music video. Without JavaScript it is a link to YouTube around a still kept on this site;
  * site.js swaps in YouTube's privacy-enhanced player when it is pressed. Nothing loads from YouTube before that.
@@ -167,9 +180,12 @@ function layout({
 function card(g) {
   return `<article class="game-card ${g.slug}">
     <div class="game-identity"><img class="app-icon" src="${asset(g, g.icon)}" width="64" height="64" alt=""><h3><a href="${gamePath(g)}">${esc(g.name)}</a></h3></div>
-    <a class="card-image" href="${gamePath(g)}" aria-label="Explore ${esc(g.name)}">${photo(g, g.cover, g.coverAlt, { eager: true })}<span class="image-label">${esc(g.genre)}</span></a>
+    <a class="card-image" href="${gamePath(g)}" aria-label="Explore ${esc(g.name)}">${photo(g, g.cover, g.coverAlt, { eager: true })}</a>
     <div class="card-copy">
-    <p>${esc(g.summary)}</p><div class="card-actions">${play(g, "home")}<span class="card-links"><a class="text-link" href="${g.browser}">Play in your browser</a><a class="text-link" href="${gamePath(g)}">Explore the game</a></span></div></div>
+      <div class="card-actions"><span>${esc(g.genre)}</span>${play(g, "home")}</div>
+      <p>${esc(g.summary)}</p>
+      <div class="card-links"><a class="text-link" href="${g.browser}">Play in your browser</a><a class="text-link" href="${gamePath(g)}">Explore the game</a></div>
+    </div>
   </article>`;
 }
 
@@ -200,9 +216,19 @@ pages.set(
         })),
       },
     ],
-    content: `<section class="home-intro wrap"><div><h1>Little worlds.<br>Big adventures.</h1><p class="intro-copy">Original games from Toyboxes, in your browser and on Android.<br>Chase the ace or change your perspective.</p></div><div class="play-promise"><img src="/favicon.svg" width="92" height="92" alt=""><p>Buy once.<br> Play offline.</p><span>On Android. No ads. No in-app purchases.</span></div></section>
+    bodyClass: "home-page",
+    content: `<section class="home-intro wrap">
+    <h1>Little worlds.<br>Big adventures.</h1>
+    <p class="intro-copy">Original games from Toyboxes, in your browser and on Android.<br>Chase the ace or change your perspective.</p>
+  </section>
   ${keepsiesBand()}
-  <section class="games-section wrap" id="games" aria-labelledby="games-heading"><div class="section-heading"><h2 id="games-heading">Open a little world.</h2><span>In your browser and on Google Play</span></div><div class="game-grid">${games.map(card).join("")}</div></section>
+  <section class="games-section wrap" id="games" aria-labelledby="games-heading">
+    <div class="games-heading">
+      <div><h2 id="games-heading">Open a little world.</h2><span>In your browser and on Google Play</span></div>
+      <div class="play-promise"><img src="/favicon.svg" width="92" height="92" alt=""><p>Buy once. Play offline.</p><span>On Android. No ads. No in-app purchases.</span></div>
+    </div>
+    <div class="game-grid">${games.map(card).join("")}</div>
+  </section>
   <section class="about-strip wrap" aria-labelledby="about-heading"><div><h2 id="about-heading">Made for the love of play.</h2><p>Toyboxes is an independent game label from Randroid LLC. We make small games with a clear idea at their heart: a flight worth mastering, a puzzle worth seeing differently.</p></div><p>Both Android games are paid downloads. After installation, play offline, without ads, in-app purchases or an account.</p></section>
   <aside class="town-strip wrap"><div><h2>There’s a whole town, too.</h2><p>Walk around, ride a go-kart and discover browser games in the Toyboxes town.</p></div><a class="button secondary" href="https://toyboxes.games/">Visit toyboxes.games</a></aside>`,
   }),
