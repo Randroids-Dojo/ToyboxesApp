@@ -1,5 +1,6 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { games, keepsies, site, developer, playUrl } from "../src/games.mjs";
+import { saleScript } from "../src/sale-script.mjs";
 
 const esc = (value) =>
   String(value).replace(
@@ -35,12 +36,9 @@ const cardFan = ({ eager = false } = {}) =>
 /**
  * The Play sale (K.sale): its price line, then a text link to the listing, above Play now and the badge. Without
  * JavaScript the line is the one for when the page was built, so the site is rebuilt after the sale ends. The script
- * after it swaps in the full price once the sale has ended: on load, when its timer reaches the end (re-armed at most a
- * day at a time), and when a tab comes back into view or out of the back/forward cache, since browsers slow timers in
- * hidden tabs. A page left open across the end never keeps showing the sale price.
+ * right after it (src/sale-script.mjs) swaps in the full price once the sale has ended, including in a tab left open
+ * across the end.
  */
-const saleScript =
-  '{const p=document.currentScript.previousElementSibling,e=Date.parse(p.dataset.ends),f=()=>Date.now()>=e&&(p.textContent=p.dataset.after,!0),t=()=>f()||setTimeout(t,Math.min(e-Date.now()+1e3,864e5));t();addEventListener("visibilitychange",f);addEventListener("pageshow",f)}';
 const kSale = () => {
   const line = Date.now() < Date.parse(K.sale.ends) ? K.sale.line : K.sale.after;
   return `<div class="k-sale"><p class="k-sale-price" data-ends="${esc(K.sale.ends)}" data-after="${esc(K.sale.after)}">${esc(line)}</p><script>${saleScript}</script><a class="k-sale-link" href="${esc(K.sale.play)}">Get Keepsies on Google Play</a></div>`;

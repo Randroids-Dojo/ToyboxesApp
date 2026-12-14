@@ -2,6 +2,7 @@ import vm from "node:vm";
 import assert from "node:assert/strict";
 import { readFile, readdir, access } from "node:fs/promises";
 import { resolve } from "node:path";
+import { saleScript } from "../src/sale-script.mjs";
 
 const base = process.argv[2];
 const site = "https://toyboxes.app";
@@ -207,7 +208,6 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   const sale = "US $1.00 on Google Play through Dec 27 (usually US $4.99). Local prices vary.";
   const after = "US $4.99 on Google Play. Local prices vary.";
   const link = '<a class="k-sale-link" href="https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&amp;referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26">Get Keepsies on Google Play</a>';
-  const saleScripts = new Set();
   for (const path of ["/", "/games/keepsies/"]) {
     const html = await load(path);
     const blocks = html.match(/<div class="k-sale">.*?<\/div>\s*<div class="k-actions">/gs) ?? [];
@@ -220,29 +220,30 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
     // Built before the end: the sale price. Built after: the full price. A live check after the end fails until the
     // site is built again, since the HTML still holds the sale line (the script fixes it for visitors).
     assert.equal(unescape(line[3]), Date.now() < Date.parse(ends) ? sale : after, `${path}: the price line for now`);
-    const script = block.match(/<script>(.*?)<\/script>/s);
-    assert(script, `${path}: the script that swaps the line`);
-    saleScripts.add(script[1]);
+    // The swap script sits right after the line (it reads previousElementSibling) and is exactly the trusted copy.
+    assert(block.includes(`</p><script>${saleScript}</script>`), `${path}: the swap script, right after the line`);
     assert(block.replace(/<\/div>\s*<div class="k-actions">$/, "").endsWith(link), `${path}: the Play sale link`);
   }
-  // Run the swap script against a fake page and clock: it must show the full price from the end on, whether the page
-  // loads after the end, stays open across it, or comes back from a hidden tab whose timers the browser held back.
-  assert.equal(saleScripts.size, 1, "the same swap script on both pages");
-  const [code] = saleScripts;
-  const run = (start) => {
+  // Run the trusted swap script (never the fetched one) against a fake page and clock: it must show the full price from
+  // the end on, whether the page loads after the end, stays open across it, or comes back from a hidden tab whose
+  // timers the browser held back. Its timers wait between 0 and a day each.
+  const run = (start, endsAt = ends) => {
     let clock = start;
     let timers = [];
     const listeners = {};
-    const p = { dataset: { ends, after }, textContent: sale };
+    const p = { dataset: { ends: endsAt, after }, textContent: sale };
     const FakeDate = class extends Date {
       static now() {
         return clock;
       }
     };
-    vm.runInNewContext(code, {
+    vm.runInNewContext(saleScript, {
       document: { currentScript: { previousElementSibling: p } },
       Date: FakeDate,
-      setTimeout: (fn, ms) => timers.push({ fn, at: clock + ms }),
+      setTimeout: (fn, ms) => {
+        assert(ms > 0 && ms <= 864e5, `swap script: a timer of ${ms} ms`);
+        timers.push({ fn, at: clock + ms });
+      },
       addEventListener: (type, fn) => (listeners[type] ??= []).push(fn),
     });
     return {
@@ -250,11 +251,13 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
       // Move the clock; with fire, run the timers that are due (and any they set that are due too).
       to(ms, fire = true) {
         clock = ms;
-        for (let due; fire && (due = timers.filter((t) => t.at <= clock)).length; ) {
+        for (let due, n = 0; fire && (due = timers.filter((t) => t.at <= clock)).length; n++) {
+          assert(n < 100, "swap script: its timers keep firing");
           timers = timers.filter((t) => t.at > clock);
           due.forEach((t) => t.fn());
         }
       },
+      timers: () => timers.length,
       emit: (type) => (listeners[type] ?? []).forEach((fn) => fn()),
     };
   };
@@ -271,6 +274,11 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
     assert.equal(page.p.textContent, sale, "swap script: still the sale price just before the end");
     page.to(end + 2e3);
     assert.equal(page.p.textContent, after, "swap script: an open page switches at the end by its timer");
+  }
+  {
+    const page = run(end - day, "not a date");
+    assert.equal(page.timers(), 0, "swap script: no timer for an unreadable end date");
+    assert.equal(page.p.textContent, sale, "swap script: an unreadable end date leaves the line as built");
   }
   for (const type of ["visibilitychange", "pageshow"]) {
     const page = run(end - day);
