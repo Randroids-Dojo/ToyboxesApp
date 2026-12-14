@@ -34,12 +34,16 @@ const cardFan = ({ eager = false } = {}) =>
   `<div class="k-stage">${K.fan.map(([file, alt], i) => `<img class="k-card k-card-${i + 1}" src="${kAsset(`${file}.webp`)}" width="360" height="504" alt="${esc(alt)}" ${eager ? "" : 'loading="lazy" '}decoding="async">`).join("")}<img class="k-pack" src="${kAsset("sealed-pack-art.webp")}" width="400" height="622" alt="A sealed Keepsies pack in purple foil with a gold paw print." ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 /**
  * The Play sale (K.sale): its price line, then a text link to the listing, above Play now and the badge. Without
- * JavaScript the line is the one for when the page was built; the script after it swaps in the full price once
- * the sale has ended, so a page built during the sale never shows the sale price after it.
+ * JavaScript the line is the one for when the page was built, so the site is rebuilt after the sale ends. The script
+ * after it swaps in the full price once the sale has ended: on load, when its timer reaches the end (re-armed at most a
+ * day at a time), and when a tab comes back into view or out of the back/forward cache, since browsers slow timers in
+ * hidden tabs. A page left open across the end never keeps showing the sale price.
  */
+const saleScript =
+  '{const p=document.currentScript.previousElementSibling,e=Date.parse(p.dataset.ends),f=()=>Date.now()>=e&&(p.textContent=p.dataset.after,!0),t=()=>f()||setTimeout(t,Math.min(e-Date.now()+1e3,864e5));t();addEventListener("visibilitychange",f);addEventListener("pageshow",f)}';
 const kSale = () => {
   const line = Date.now() < Date.parse(K.sale.ends) ? K.sale.line : K.sale.after;
-  return `<div class="k-sale"><p class="k-sale-price" data-ends="${esc(K.sale.ends)}" data-after="${esc(K.sale.after)}">${esc(line)}</p><script>{const p=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(p.dataset.ends))p.textContent=p.dataset.after}</script><a class="k-sale-link" href="${esc(K.sale.play)}">Get Keepsies on Google Play</a></div>`;
+  return `<div class="k-sale"><p class="k-sale-price" data-ends="${esc(K.sale.ends)}" data-after="${esc(K.sale.after)}">${esc(line)}</p><script>${saleScript}</script><a class="k-sale-link" href="${esc(K.sale.play)}">Get Keepsies on Google Play</a></div>`;
 };
 /** Where to play: the game on the web, and the official Google Play badge. */
 const kActions = (placement) =>

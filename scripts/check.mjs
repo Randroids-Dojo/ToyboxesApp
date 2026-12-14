@@ -1,3 +1,4 @@
+import vm from "node:vm";
 import assert from "node:assert/strict";
 import { readFile, readdir, access } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -206,6 +207,7 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   const sale = "US $1.00 on Google Play through Dec 27 (usually US $4.99). Local prices vary.";
   const after = "US $4.99 on Google Play. Local prices vary.";
   const link = '<a class="k-sale-link" href="https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&amp;referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26">Get Keepsies on Google Play</a>';
+  const saleScripts = new Set();
   for (const path of ["/", "/games/keepsies/"]) {
     const html = await load(path);
     const blocks = html.match(/<div class="k-sale">.*?<\/div>\s*<div class="k-actions">/gs) ?? [];
@@ -218,8 +220,64 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
     // Built before the end: the sale price. Built after: the full price. A live check after the end fails until the
     // site is built again, since the HTML still holds the sale line (the script fixes it for visitors).
     assert.equal(unescape(line[3]), Date.now() < Date.parse(ends) ? sale : after, `${path}: the price line for now`);
-    assert(block.includes("<script>{const p=document.currentScript.previousElementSibling;if(Date.now()>=Date.parse(p.dataset.ends))p.textContent=p.dataset.after}</script>"), `${path}: the line swaps once the sale ends`);
+    const script = block.match(/<script>(.*?)<\/script>/s);
+    assert(script, `${path}: the script that swaps the line`);
+    saleScripts.add(script[1]);
     assert(block.replace(/<\/div>\s*<div class="k-actions">$/, "").endsWith(link), `${path}: the Play sale link`);
+  }
+  // Run the swap script against a fake page and clock: it must show the full price from the end on, whether the page
+  // loads after the end, stays open across it, or comes back from a hidden tab whose timers the browser held back.
+  assert.equal(saleScripts.size, 1, "the same swap script on both pages");
+  const [code] = saleScripts;
+  const run = (start) => {
+    let clock = start;
+    let timers = [];
+    const listeners = {};
+    const p = { dataset: { ends, after }, textContent: sale };
+    const FakeDate = class extends Date {
+      static now() {
+        return clock;
+      }
+    };
+    vm.runInNewContext(code, {
+      document: { currentScript: { previousElementSibling: p } },
+      Date: FakeDate,
+      setTimeout: (fn, ms) => timers.push({ fn, at: clock + ms }),
+      addEventListener: (type, fn) => (listeners[type] ??= []).push(fn),
+    });
+    return {
+      p,
+      // Move the clock; with fire, run the timers that are due (and any they set that are due too).
+      to(ms, fire = true) {
+        clock = ms;
+        for (let due; fire && (due = timers.filter((t) => t.at <= clock)).length; ) {
+          timers = timers.filter((t) => t.at > clock);
+          due.forEach((t) => t.fn());
+        }
+      },
+      emit: (type) => (listeners[type] ?? []).forEach((fn) => fn()),
+    };
+  };
+  const end = Date.parse(ends);
+  const day = 864e5;
+  {
+    const page = run(end + 1);
+    assert.equal(page.p.textContent, after, "swap script: a page loaded after the end shows the full price");
+  }
+  {
+    const page = run(end - 3 * day);
+    assert.equal(page.p.textContent, sale, "swap script: a page loaded before the end shows the sale price");
+    page.to(end - 1);
+    assert.equal(page.p.textContent, sale, "swap script: still the sale price just before the end");
+    page.to(end + 2e3);
+    assert.equal(page.p.textContent, after, "swap script: an open page switches at the end by its timer");
+  }
+  for (const type of ["visibilitychange", "pageshow"]) {
+    const page = run(end - day);
+    page.to(end + 60e3, false);
+    assert.equal(page.p.textContent, sale, `swap script: timers held back in a hidden tab (${type} case)`);
+    page.emit(type);
+    assert.equal(page.p.textContent, after, `swap script: ${type} after the end shows the full price`);
   }
   console.log("PASS the Play sale line and link above the Keepsies badge");
 }
