@@ -181,6 +181,21 @@ if (!base) {
   console.log("PASS web versions linked on toyboxes.app, not vercel.app");
 }
 
+// Older players are pointed to the Toyboxes Outgrown site (owner, 2026-12-15), from the home page and every footer.
+// Legal: "Outgrown" is never used alone and never next to "Link"; the site's own address doesn't count as label text.
+for (const path of routes) {
+  const html = await load(path);
+  assert(html.includes('href="https://outgrown.toyboxes.app/">Toyboxes Outgrown, for teens and adults</a>'), `${path}: footer leads to Toyboxes Outgrown`);
+  const words = html.replace(/<[^>]+>/g, " ").replace(/https?:\/\/\S+/gi, " ").replace(/\s+/g, " ");
+  assert.doesNotMatch(words, /(?<!\bToyboxes )\bOutgrown\b/i, `${path}: "Outgrown" without "Toyboxes"`);
+  assert.doesNotMatch(words, /\b(?:link\W+outgrown|outgrown\W+link)\b/i, `${path}: "Link" next to the label`);
+}
+{
+  const home = await load("/");
+  assert(home.includes('<a class="button outgrown-button" href="https://outgrown.toyboxes.app/">Visit Toyboxes Outgrown</a>'), "/: the Toyboxes Outgrown strip");
+  console.log("PASS Toyboxes Outgrown linked from the home page and every footer");
+}
+
 // The home page and the Keepsies page lead to the game: Play now, and the official Google Play badge.
 const badge =
   /<a class="play-link" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=app\.toyboxes\.keepsies&amp;[^"]*" aria-label="Get Keepsies on Google Play"><img src="\/assets\/google-play-badge\.png" width="646" height="250" alt="Get it on Google Play"><\/a>/;

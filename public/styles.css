@@ -376,6 +376,37 @@ main:focus {
   font-size: 17px;
   color: var(--muted);
 }
+.outgrown-strip {
+  margin-top: 24px;
+  background: #1b1126;
+  color: #fff5de;
+  border-radius: 18px;
+  border-left: 8px solid #ff642e;
+  padding: 30px 35px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 35px;
+}
+.outgrown-strip h2 {
+  font-size: 30px;
+  margin-bottom: 9px;
+  color: #fff5de;
+}
+.outgrown-strip p {
+  font-size: 17px;
+  color: #cab2ff;
+}
+.outgrown-strip .outgrown-button {
+  background: #ff642e;
+  border-color: #ff642e;
+  color: #120f20;
+  flex-shrink: 0;
+}
+.outgrown-strip .outgrown-button:focus-visible {
+  outline: 3px solid #fff5de;
+  outline-offset: 3px;
+}
 .button {
   display: inline-flex;
   align-items: center;
@@ -856,6 +887,13 @@ main:focus {
     padding: 26px;
   }
   .town-strip .button {
+    margin-top: 22px;
+  }
+  .outgrown-strip {
+    display: block;
+    padding: 26px;
+  }
+  .outgrown-strip .button {
     margin-top: 22px;
   }
   .site-footer {
