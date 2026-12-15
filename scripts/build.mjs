@@ -183,7 +183,7 @@ function layout({
   <main id="main" tabindex="-1">${content}</main>
   <footer class="site-footer wrap">
     <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""><span>Toyboxes</span></a><p>Little worlds, made to be played.</p><small>© ${new Date().getUTCFullYear()} Randroid LLC</small></div>
-    <nav aria-label="Footer navigation"><a href="${developer}">Toyboxes on Google Play</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://toyboxes.games/">Toyboxes town</a></nav>
+    <nav aria-label="Footer navigation"><a href="${developer}">Toyboxes on Google Play</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://toyboxes.games/">Toyboxes town</a><a href="https://outgrown.toyboxes.app/">Toyboxes Outgrown, for teens and adults</a></nav>
   </footer>
 </body>
 </html>`;
@@ -242,7 +242,8 @@ pages.set(
     <div class="game-grid">${games.map(card).join("")}</div>
   </section>
   <section class="about-strip wrap" aria-labelledby="about-heading"><div><h2 id="about-heading">Made for the love of play.</h2><p>Toyboxes is an independent game label from Randroid LLC. We make small games with a clear idea at their heart: a flight worth mastering, a puzzle worth seeing differently.</p></div><p>Both Android games are paid downloads. After installation, play offline, without ads, in-app purchases or an account.</p></section>
-  <aside class="town-strip wrap"><div><h2>There’s a whole town, too.</h2><p>Walk around, ride a go-kart and discover browser games in the Toyboxes town.</p></div><a class="button secondary" href="https://toyboxes.games/">Visit toyboxes.games</a></aside>`,
+  <aside class="town-strip wrap"><div><h2>There’s a whole town, too.</h2><p>Walk around, ride a go-kart and discover browser games in the Toyboxes town.</p></div><a class="button secondary" href="https://toyboxes.games/">Visit toyboxes.games</a></aside>
+  <aside class="outgrown-strip wrap" aria-labelledby="outgrown-heading"><div><h2 id="outgrown-heading">Games for teens and adults.</h2><p>Toyboxes Outgrown is our label for older players. Its games have guns, blood and horror.</p></div><a class="button outgrown-button" href="https://outgrown.toyboxes.app/">Visit Toyboxes Outgrown</a></aside>`,
   }),
 );
 
