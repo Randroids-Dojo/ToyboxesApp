@@ -393,6 +393,9 @@ main:focus {
   margin-bottom: 9px;
   color: #fff5de;
 }
+.outgrown-strip h2 span {
+  display: inline-block;
+}
 .outgrown-strip p {
   font-size: 17px;
   color: #cab2ff;

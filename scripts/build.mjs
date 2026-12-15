@@ -243,7 +243,7 @@ pages.set(
   </section>
   <section class="about-strip wrap" aria-labelledby="about-heading"><div><h2 id="about-heading">Made for the love of play.</h2><p>Toyboxes is an independent game label from Randroid LLC. We make small games with a clear idea at their heart: a flight worth mastering, a puzzle worth seeing differently.</p></div><p>Both Android games are paid downloads. After installation, play offline, without ads, in-app purchases or an account.</p></section>
   <aside class="town-strip wrap"><div><h2>There’s a whole town, too.</h2><p>Walk around, ride a go-kart and discover browser games in the Toyboxes town.</p></div><a class="button secondary" href="https://toyboxes.games/">Visit toyboxes.games</a></aside>
-  <aside class="outgrown-strip wrap" aria-labelledby="outgrown-heading"><div><h2 id="outgrown-heading">Games for teens and adults.</h2><p>Toyboxes Outgrown is our label for older players. Its games have guns, blood and horror.</p></div><a class="button outgrown-button" href="https://outgrown.toyboxes.app/">Visit Toyboxes Outgrown</a></aside>`,
+  <aside class="outgrown-strip wrap" aria-labelledby="outgrown-heading"><div><h2 id="outgrown-heading"><span>You grew up.</span> <span>So did our games.</span></h2><p>Toyboxes Outgrown is our label of original games for teens and adults.</p></div><a class="button outgrown-button" href="https://outgrown.toyboxes.app/">Visit Toyboxes Outgrown</a></aside>`,
   }),
 );
 
