@@ -1236,6 +1236,21 @@ main:focus {
   gap: 22px 26px;
   margin-top: 26px;
 }
+.k-stores {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.k-stores img {
+  display: block;
+}
+/* Google's 646 x 250 asset has a 41px transparent border on each side. */
+.k-stores .play-link {
+  width: 154px;
+  margin: -9px;
+}
 .k-play {
   display: inline-flex;
   align-items: center;
@@ -1532,9 +1547,26 @@ main:focus {
     margin-top: 14px;
     margin-bottom: 6px;
   }
+  /* Keep the sale and all three ways to play together above the longer copy. */
+  .k-hero .k-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .k-hero .k-actions {
+    justify-content: center;
+    row-gap: 14px;
+  }
+  .k-hero .k-lines,
+  .k-hero .k-facts {
+    order: 1;
+  }
+  .k-hero .k-facts {
+    justify-content: center;
+  }
   .k-lines {
     font-size: 19px;
-    margin-top: 0;
   }
   .k-beat,
   .k-beat:nth-child(even) {
@@ -1576,10 +1608,6 @@ main:focus {
     padding: 9px 22px;
     min-height: 50px;
   }
-  .home-page .k-actions .play-link {
-    width: 178px;
-    margin: -8px -11px;
-  }
 }
 @media (max-width: 760px) {
   .home-page .keepsies-band {
@@ -1608,9 +1636,10 @@ main:focus {
     margin-top: 0;
     font-size: 50px;
   }
-  .home-page .k-stage {
+  .home-page .k-stage,
+  .k-hero .k-stage {
     width: 84%;
-    max-width: 300px;
+    max-width: min(300px, 27svh);
     margin-block: -6px 7px;
   }
   .home-page .k-actions {
@@ -1674,9 +1703,6 @@ main:focus {
   }
   .home-page .k-play {
     padding-inline: 12px;
-  }
-  .home-page .k-actions .play-link {
-    width: 44vw;
   }
   .home-page .keepsies-band h2 {
     font-size: 13vw;

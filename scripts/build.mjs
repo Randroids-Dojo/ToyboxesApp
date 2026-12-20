@@ -43,9 +43,13 @@ const kSale = () => {
   const line = Date.now() < Date.parse(K.sale.ends) ? K.sale.line : K.sale.after;
   return `<div class="k-sale"><p class="k-sale-price" data-ends="${esc(K.sale.ends)}" data-after="${esc(K.sale.after)}">${esc(line)}</p><script>${saleScript}</script><a class="k-sale-link" href="${esc(K.sale.play)}">Get Keepsies on Google Play</a></div>`;
 };
-/** Where to play: the game on the web, and the official Google Play badge. */
-const kActions = (placement) =>
-  `<div class="k-actions"><a class="k-play" href="${esc(K.play)}">Play now</a>${play(K, placement)}</div>`;
+// One App Store badge per page, first in the store lineup.
+const kActions = (placement) => {
+  const android = play(K, placement);
+  const stores = placement === "details" ? android :
+    `<span class="k-stores"><a href="${esc(K.appStore)}" aria-label="Download Keepsies on the App Store"><img src="/assets/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>${android}</span>`;
+  return `<div class="k-actions"><a class="k-play" href="${esc(K.play)}">Play now</a>${stores}</div>`;
+};
 const kFacts = `<ul class="k-facts">${K.facts.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`;
 const keepsiesBand = () =>
   `<section class="keepsies-band wrap" id="keepsies" aria-labelledby="keepsies-heading">
@@ -182,7 +186,7 @@ function layout({
   </header>
   <main id="main" tabindex="-1">${content}</main>
   <footer class="site-footer wrap">
-    <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""><span>Toyboxes</span></a><p>Little worlds, made to be played.</p><small>© ${new Date().getUTCFullYear()} Randroid LLC</small></div>
+    <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""><span>Toyboxes</span></a><p>Little worlds, made to be played.</p><small>© ${new Date().getUTCFullYear()} Randroid LLC</small>${path === "/" || path === "/games/keepsies/" ? '<br><small>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</small>' : ""}</div>
     <nav aria-label="Footer navigation"><a href="${developer}">Toyboxes on Google Play</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://toyboxes.games/">Toyboxes town</a><a href="https://outgrown.toyboxes.app/">Toyboxes Outgrown, for teens and adults</a></nav>
   </footer>
 </body>

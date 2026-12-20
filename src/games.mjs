@@ -175,6 +175,7 @@ export const keepsies = {
   name: "Keepsies",
   fullName: "Keepsies: Collect & Battle",
   package: "app.toyboxes.keepsies",
+  appStore: "https://apps.apple.com/us/app/keepsies-collect-battle/id6847447649",
   browser: "https://keepsies.toyboxes.app/",
   // What the Play now links open: the game, tagged so Keepsies can count visits
   // from this site (Measurement's ledger/utm-convention.md). Placement only.

@@ -196,7 +196,15 @@ for (const path of routes) {
   console.log("PASS Toyboxes Outgrown linked from the home page and every footer");
 }
 
-// The home page and the Keepsies page lead to the game: Play now, and the official Google Play badge.
+// The App Store route is limited to the two Keepsies layouts. Keep the existing destinations.
+const apple = '<a href="https://apps.apple.com/us/app/keepsies-collect-battle/id6847447649" aria-label="Download Keepsies on the App Store"><img src="/assets/app-store.svg" width="120" height="40" alt="Download on the App Store"></a>';
+for (const path of routes) {
+  const html = await load(path);
+  const expected = path === "/" || path === "/games/keepsies/" ? 1 : 0;
+  assert.equal(html.split("https://apps.apple.com/").length - 1, expected, path);
+  assert.equal(html.includes("Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries."), expected === 1, path);
+  if (expected) assert(html.includes(`<span class="k-stores">${apple}<a class="play-link"`), path);
+}
 const badge =
   /<a class="play-link" href="https:\/\/play\.google\.com\/store\/apps\/details\?id=app\.toyboxes\.keepsies&amp;[^"]*" aria-label="Get Keepsies on Google Play"><img src="\/assets\/google-play-badge\.png" width="646" height="250" alt="Get it on Google Play"><\/a>/;
 for (const path of ["/", "/games/keepsies/"]) {
