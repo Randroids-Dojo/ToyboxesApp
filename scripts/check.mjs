@@ -225,10 +225,10 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   assert(!(await load("/sitemap.xml")).includes(path), `${path}: not in the sitemap`);
 }
 // The Play sale (src/games.mjs, keepsies.sale): above Play now and the badge on both pages, its price line (the sale's
-// until the end of Dec 27 Pacific, the full price after) and a text link to the listing tagged for the sale.
+// until 7 PM Eastern on Dec 27, the full price after) and a text link to the listing tagged for the sale.
 {
-  const ends = "2026-12-28T08:00:00Z";
-  const sale = "US $1.00 on Google Play through Dec 27 (usually US $4.99). Local prices vary.";
+  const ends = "2026-12-28T00:00:00Z";
+  const sale = "US $1.00 on Google Play until 7 PM ET on Dec 27 (usually US $4.99). Local prices vary.";
   const after = "US $4.99 on Google Play. Local prices vary.";
   const link = '<a class="k-sale-link" href="https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&amp;referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26">Get Keepsies on Google Play</a>';
   for (const path of ["/", "/games/keepsies/"]) {
@@ -238,7 +238,7 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
     const [block] = blocks;
     const line = block.match(/<p class="k-sale-price" data-ends="([^"]+)" data-after="([^"]+)">([^<]+)<\/p>/);
     assert(line, `${path}: the sale's price line`);
-    assert.equal(line[1], ends, `${path}: the sale ends at Play's end of Dec 27 Pacific`);
+    assert.equal(line[1], ends, `${path}: the sale ends at 7 PM Eastern on Dec 27`);
     assert.equal(unescape(line[2]), after, `${path}: the line after the sale`);
     // Built before the end: the sale price. Built after: the full price. A live check after the end fails until the
     // site is built again, since the HTML still holds the sale line (the script fixes it for visitors).
