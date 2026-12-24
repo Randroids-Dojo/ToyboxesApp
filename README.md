@@ -8,6 +8,7 @@ Web versions live on toyboxes.app subdomains: https://keepsies.toyboxes.app, htt
 - [Perspective Opus](https://toyboxes.app/games/perspective-opus/): a musical puzzle platformer with seamless 2D/3D switching.
 - [Keepsies](https://toyboxes.app/games/keepsies/): a card game played for keeps, on the web and on Android.
 - [Support](https://toyboxes.app/support/) and [website privacy](https://toyboxes.app/privacy/).
+- [Option2 privacy policy](https://toyboxes.app/games/option2/privacy/): online for the app stores and the apps. The game is only for invited testers so far, so no page links to it and search engines don't list it.
 
 The interactive town remains at **https://toyboxes.games**, maintained in the separate [Toyboxes repository](https://github.com/Randroids-Dojo/Toyboxes).
 
