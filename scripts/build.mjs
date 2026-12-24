@@ -401,6 +401,22 @@ pages.set(
   }),
 );
 
+/* Option2 is only for invited testers so far, so search engines don't list this page and nothing links to it here.
+   Its apps and their store pages do. Every line follows the code of the game: keep both in step. */
+const option2Privacy = "/games/option2/privacy/";
+const unlisted = new Map([
+  [
+    option2Privacy,
+    layout({
+      path: option2Privacy,
+      title: "Option2 Privacy Policy | Toyboxes",
+      description: "How Option2 by Toyboxes handles voice chat, names, IP addresses and server logs on the web, Android and iOS.",
+      noindex: true,
+      content: `<section class="prose wrap"><h1>Option2 privacy policy</h1><p class="lead">We never record your voice.</p><p>Option2 is published by Randroid LLC under the Toyboxes brand. This policy covers the web game and the native Android and iOS apps, package and bundle identifier <code>app.toyboxes.option2</code>. Updated December 24, 2026.</p><h2>In short</h2><ul><li>There are no accounts, ads, analytics or purchases. We do not track you, and we do not sell your data.</li><li>Your voice goes straight to players near you in the game. It does not pass through our server, and we do not record it.</li><li>Other players can see the name you type, and their devices can see your IP address.</li><li>Our server’s logs keep IP addresses for 30 days.</li></ul><h2>Your voice</h2><p>Option2 asks to use your microphone so that you can talk to other players. The web game asks when you enter. The apps ask when you first unmute. You can say no and still play and listen.</p><p>While you are unmuted, your voice is sent to players near you in the game, encrypted on the way. While you are muted, nobody hears you. We do not listen to, record or store what you say. We cannot stop another player from recording what they hear, so please do not share anything private.</p><h2>Your name and what you do in the game</h2><p>You type a name to play. It can be any name, and it does not have to be your real one. Our server passes your name, your position and your moves on to the other players. It holds them in memory while you play and drops them when you leave. The game password you type is checked and not stored.</p><h2>Your IP address</h2><p>An IP address is the number that lets devices find each other on the internet. It can show roughly where you are.</p><ul><li><strong>Other players:</strong> voice chat connects players’ devices directly, so the devices of others in the same world receive your IP address, even if you never unmute.</li><li><strong>Cloudflare:</strong> your device asks a Cloudflare server which address others can reach it at. If no direct connection works, a Cloudflare relay may pass your voice on. It stays encrypted, so the relay cannot listen.</li><li><strong>Our server:</strong> it runs on Google Cloud in the United States. For each visit, its logs keep your IP address, the time, the page requested and your browser or device type. We use them only to keep the game running, fix problems and prevent abuse. They are deleted automatically after 30 days.</li></ul><p>The privacy policies of <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://policies.google.com/privacy">Google</a> explain how they handle data.</p><h2>What stays on your device</h2><p>The apps remember your name and settings on your device. The web game remembers your settings in your browser. Clear the app’s or website’s data, or uninstall the app, to delete them. The Android app is left out of cloud backups. On iOS, backups may include them, depending on your Apple settings.</p><h2>If you test the apps</h2><p>Google Play and Apple’s TestFlight handle downloads and test invitations under their own privacy policies. They may share crash reports, and any feedback you send, with us. We use those only to fix and improve the game.</p><h2>Your choices</h2><ul><li>Mute yourself at any time, or turn off the microphone for Option2 in your device or browser settings.</li><li>Leave the world to remove your name and position from our server.</li><li>Ask us what we hold about you, or ask us to delete it, at <a href="mailto:support@toyboxes.app?subject=Option2%20privacy">support@toyboxes.app</a>.</li></ul><h2>Support email</h2><p>If you email us, we receive your email address and what you choose to send. We use them only to answer you, and we delete them when you ask. Please do not send passwords or payment details.</p><h2>Age</h2><p>Option2 is for players 13 and older.</p><h2>Changes and contact</h2><p>Updates to this policy will appear on this page with a new date. For privacy questions, email <a href="mailto:support@toyboxes.app?subject=Option2%20privacy">support@toyboxes.app</a>.</p></section>`,
+    }),
+  ],
+]);
+
 await rm("dist", { recursive: true, force: true });
 await mkdir("dist", { recursive: true });
 await cp("public", "dist", { recursive: true });
@@ -408,7 +424,7 @@ for (const [path, html] of pages) {
   await mkdir(`dist${path}`, { recursive: true });
   await writeFile(`dist${path}index.html`, html);
 }
-for (const [path, html] of waitlistResults) {
+for (const [path, html] of [...waitlistResults, ...unlisted]) {
   await mkdir(`dist${path}`, { recursive: true });
   await writeFile(`dist${path}index.html`, html);
 }

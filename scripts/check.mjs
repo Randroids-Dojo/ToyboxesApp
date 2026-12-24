@@ -224,6 +224,15 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   assert(html.includes('href="https://keepsies.toyboxes.app/?utm_source=toyboxes.app&amp;utm_medium=referral&amp;utm_campaign=storefront-web"'), `${path}: leads to the game`);
   assert(!(await load("/sitemap.xml")).includes(path), `${path}: not in the sitemap`);
 }
+// Option2 is only for invited testers so far: its policy is online for the app stores, but nothing leads there.
+{
+  const path = "/games/option2/privacy/";
+  const html = await load(path);
+  assert(html.includes("<h1>Option2 privacy policy</h1>") && html.includes("app.toyboxes.option2"), `${path}: names the game`);
+  assert(html.includes("mailto:support@toyboxes.app"), `${path}: says who to ask`);
+  assert(html.includes('<meta name="robots" content="noindex">'), `${path}: noindex`);
+  assert(!(await load("/sitemap.xml")).includes(path), `${path}: not in the sitemap`);
+}
 // The Play sale (src/games.mjs, keepsies.sale): above Play now and the badge on both pages, its price line (the sale's
 // until 7 PM Eastern on Dec 27, the full price after) and a text link to the listing tagged for the sale.
 {
