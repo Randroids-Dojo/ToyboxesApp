@@ -177,13 +177,14 @@ export const keepsies = {
   package: "app.toyboxes.keepsies",
   appStore: "https://apps.apple.com/us/app/keepsies-collect-battle/id6847447649",
   browser: "https://keepsies.toyboxes.app/",
+  privacy: "https://keepsies.toyboxes.app/terms/privacy",
   // What the Play now links open: the game, tagged so Keepsies can count visits
   // from this site (Measurement's ledger/utm-convention.md). Placement only.
   play: "https://keepsies.toyboxes.app/?utm_source=toyboxes.app&utm_medium=referral&utm_campaign=storefront-web",
   genre: "Collectible card game",
   title: "Keepsies: A Card Game Played for Keeps | Toyboxes",
   description:
-    "Rip open packs of numbered animal cards, put three on the line against a friend and take one of theirs for keeps. Try it now on the web or get it on Google Play. On the web, you can play Set 1 before you pay. One payment opens every set, now and to come.",
+    "Rip open packs of numbered animal cards, put three on the line against a friend and take one of theirs for keeps. Try it now on the web or get it on Google Play. On the web, you can play Set 1 before you pay. One payment there opens every set, now and to come.",
   hook: "Play for keeps.",
   icon: "icon-512.png",
   // The launch music video on Randroid's Dojo. The page shows its YouTube thumbnail, kept on this site.
@@ -267,15 +268,15 @@ export const keepsies = {
   faqs: [
     [
       "Where can I play?",
-      "In your web browser at keepsies.toyboxes.app, or in the Android app from Google Play.",
+      "In your web browser at keepsies.toyboxes.app, or in the app from Google Play or the App Store.",
     ],
     [
       "Are there ads or in-app purchases?",
-      "No ads. On the web, you can play Set 1 before you pay. One payment opens every set, now and to come. Nothing else is for sale.",
+      "No ads. On the web, you can play Set 1 before you pay. One payment there opens every set, now and to come. If a store charges for the app, that is a separate purchase. No pack or card is sold separately.",
     ],
     [
       "What do I need to play?",
-      "A phone and its web browser, or the Android app. Players must be 13 or older. To challenge friends, you verify your phone number once.",
+      "A phone and its web browser, or the app. Players must be 13 or older. To challenge friends, you verify your phone number once.",
     ],
     [
       "Can I trade cards?",

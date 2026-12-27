@@ -241,9 +241,21 @@ for (const path of ["/", "/games/keepsies/"]) {
 assert(!/Both Android games/.test(await load("/")), "/: the paid downloads are named, because Keepsies is on Android too");
 console.log("PASS no Android price for Keepsies on the home page or its own page");
 assert(
-  (await load("/games/keepsies/")).includes('<p class="purchase-note">On the web, you can play Set 1 before you pay. One payment opens every set, now and to come.</p>'),
+  (await load("/games/keepsies/")).includes('<p class="purchase-note">On the web, you can play Set 1 before you pay. One payment there opens every set, now and to come.</p>'),
   "/games/keepsies/: the pay once promise under the badge",
 );
+// The web payment never covers an app a store charges for, and nobody sends a web or iPhone buyer to Google Play.
+{
+  const page = await load("/games/keepsies/");
+  assert(!page.includes("Nothing else is for sale"), "/games/keepsies/: the apps cost money in the stores");
+  assert(page.includes("If a store charges for the app, that is a separate purchase."), "/games/keepsies/: the store purchase is named");
+  assert(page.includes("or in the app from Google Play or the App Store."), "/games/keepsies/: the iPhone app is named");
+  const help = await load("/support/");
+  assert(!/Both Android games|Purchases are handled by Google Play/.test(help), "/support/: Keepsies is on the web and on iPhone too");
+  for (const words of ["Email about Keepsies", "https://keepsies.toyboxes.app/terms/privacy", "https://support.link.com/", "within the last 48 hours", "https://reportaproblem.apple.com/", "within 14 days of buying, for any reason", "A guest game closes after 3 days away"])
+    assert(help.includes(words), `/support/: ${words}`);
+  console.log("PASS Keepsies on the support page, and who refunds what");
+}
 // The music video: a plain link to YouTube around a local still. No player, and nothing from YouTube, until pressed.
 {
   const html = await load("/games/keepsies/");
