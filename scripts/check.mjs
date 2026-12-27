@@ -324,7 +324,7 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   console.log("PASS the Play sale line and link below Play now and the Keepsies badges");
 }
 assert(
-  (await load("/games/keepsies/")).includes('<p class="purchase-note">Set 1 is yours to keep. Pay once for every set to come.</p>'),
+  (await load("/games/keepsies/")).includes('<p class="purchase-note">On the web, you can play Set 1 before you pay. One payment opens every set, now and to come.</p>'),
   "/games/keepsies/: the pay once promise under the badge",
 );
 // The music video: a plain link to YouTube around a local still. No player, and nothing from YouTube, until pressed.
