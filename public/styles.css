@@ -1286,7 +1286,7 @@ main:focus {
   transform: translateY(2px);
   box-shadow: 0 1px 0 var(--ink);
 }
-/* The Play sale: its price line and a text link to the listing, just above Play now and the badge */
+/* The Play sale: its price line and a text link to the listing, just below Play now and the badges */
 .k-sale {
   margin-top: 22px;
 }
@@ -1308,9 +1308,6 @@ main:focus {
 }
 .keepsies-band .k-sale-link:hover {
   color: #ffe08f;
-}
-.k-sale + .k-actions {
-  margin-top: 8px;
 }
 /* Keepsies on the home page */
 .home-page .keepsies-band {
@@ -1358,9 +1355,6 @@ main:focus {
 }
 .home-page .k-sale {
   margin-top: 14px;
-}
-.home-page .k-sale + .k-actions {
-  margin-top: 6px;
 }
 .home-page .k-lines {
   max-width: 44ch;
@@ -1547,7 +1541,7 @@ main:focus {
     margin-top: 14px;
     margin-bottom: 6px;
   }
-  /* Keep the sale and all three ways to play together above the longer copy. */
+  /* Keep all three ways to play and the sale together above the longer copy. */
   .k-hero .k-body {
     display: flex;
     flex-direction: column;
@@ -1647,10 +1641,7 @@ main:focus {
     margin-top: 12px;
   }
   .home-page .k-sale {
-    margin-top: 8px;
-  }
-  .home-page .k-sale + .k-actions {
-    margin-top: 4px;
+    margin-top: 10px;
   }
   .home-page .k-sale-price {
     font-size: 15px;

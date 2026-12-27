@@ -180,7 +180,7 @@ export const keepsies = {
   // What the Play now links open: the game, tagged so Keepsies can count visits
   // from this site (Measurement's ledger/utm-convention.md). Placement only.
   play: "https://keepsies.toyboxes.app/?utm_source=toyboxes.app&utm_medium=referral&utm_campaign=storefront-web",
-  // The first Google Play sale, Dec 14 to Dec 27, 2026: a price line and a text link above the badge on the
+  // The first Google Play sale, Dec 14 to Dec 27, 2026: a price line and a text link below Play now and the badges on the
   // home page and the Keepsies page. `ends` is the first second after Play's offer ends (7 PM Eastern on Dec 27),
   // and a steward job checks it against the live listing. A page shows `line` until then and `after` from then
   // on: the build picks by its own time, and a few lines of script on the page swap a line built before the end.

@@ -233,7 +233,7 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   assert(html.includes('<meta name="robots" content="noindex">'), `${path}: noindex`);
   assert(!(await load("/sitemap.xml")).includes(path), `${path}: not in the sitemap`);
 }
-// The Play sale (src/games.mjs, keepsies.sale): above Play now and the badge on both pages, its price line (the sale's
+// The Play sale (src/games.mjs, keepsies.sale): below Play now and the badges on both pages, its price line (the sale's
 // until 7 PM Eastern on Dec 27, the full price after) and a text link to the listing tagged for the sale.
 {
   const ends = "2026-12-28T00:00:00Z";
@@ -242,9 +242,11 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   const link = '<a class="k-sale-link" href="https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&amp;referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26">Get Keepsies on Google Play</a>';
   for (const path of ["/", "/games/keepsies/"]) {
     const html = await load(path);
-    const blocks = html.match(/<div class="k-sale">.*?<\/div>\s*<div class="k-actions">/gs) ?? [];
-    assert.equal(blocks.length, 1, `${path}: one Play sale block, right above Play now and the badge`);
-    const [block] = blocks;
+    // Play now comes first, so a price line can't push it off the first phone screen.
+    const blocks = [...html.matchAll(/<div class="k-actions"><a class="k-play"(?:(?!<\/div>).)*<\/div>\s*(<div class="k-sale">.*?<\/div>)/gs)];
+    assert.equal(blocks.length, 1, `${path}: one Play sale block, right below Play now and the badges`);
+    assert.equal(html.split('<div class="k-sale">').length - 1, 1, `${path}: no second Play sale block`);
+    const [, block] = blocks[0];
     const line = block.match(/<p class="k-sale-price" data-ends="([^"]+)" data-after="([^"]+)">([^<]+)<\/p>/);
     assert(line, `${path}: the sale's price line`);
     assert.equal(line[1], ends, `${path}: the sale ends at 7 PM Eastern on Dec 27`);
@@ -254,7 +256,7 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
     assert.equal(unescape(line[3]), Date.now() < Date.parse(ends) ? sale : after, `${path}: the price line for now`);
     // The swap script sits right after the line (it reads previousElementSibling) and is exactly the trusted copy.
     assert(block.includes(`</p><script>${saleScript}</script>`), `${path}: the swap script, right after the line`);
-    assert(block.replace(/<\/div>\s*<div class="k-actions">$/, "").endsWith(link), `${path}: the Play sale link`);
+    assert(block.endsWith(`${link}</div>`), `${path}: the Play sale link`);
   }
   // Run the trusted swap script (never the fetched one) against a fake page and clock: it must show the full price from
   // the end on, whether the page loads after the end, stays open across it, or comes back from a hidden tab whose
@@ -319,7 +321,7 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
     page.emit(type);
     assert.equal(page.p.textContent, after, `swap script: ${type} after the end shows the full price`);
   }
-  console.log("PASS the Play sale line and link above the Keepsies badge");
+  console.log("PASS the Play sale line and link below Play now and the Keepsies badges");
 }
 assert(
   (await load("/games/keepsies/")).includes('<p class="purchase-note">Set 1 is yours to keep. Pay once for every set to come.</p>'),

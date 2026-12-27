@@ -34,7 +34,8 @@ const phoneShot = (file, alt) =>
 const cardFan = ({ eager = false } = {}) =>
   `<div class="k-stage">${K.fan.map(([file, alt], i) => `<img class="k-card k-card-${i + 1}" src="${kAsset(`${file}.webp`)}" width="360" height="504" alt="${esc(alt)}" ${eager ? "" : 'loading="lazy" '}decoding="async">`).join("")}<img class="k-pack" src="${kAsset("sealed-pack-art.webp")}" width="400" height="622" alt="A sealed Keepsies pack in purple foil with a gold paw print." ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
 /**
- * The Play sale (K.sale): its price line, then a text link to the listing, above Play now and the badge. Without
+ * The Play sale (K.sale): its price line, then a text link to the listing, below Play now and the badges, so Play now
+ * stays on the first phone screen. Without
  * JavaScript the line is the one for when the page was built, so the site is rebuilt after the sale ends. The script
  * right after it (src/sale-script.mjs) swaps in the full price once the sale has ended, including in a tab left open
  * across the end.
@@ -60,8 +61,8 @@ const keepsiesBand = () =>
     ${cardFan({ eager: true })}
     <div class="k-body">
       <p class="k-hook">${esc(K.hook)}</p>
-      ${kSale()}
       ${kActions("home")}
+      ${kSale()}
       <p class="k-lines">Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>
       ${kFacts}
       <p class="k-links"><a class="k-inside" href="${kPath}">See what’s inside Keepsies</a><a class="k-inside" href="${kPath}#music-video">Watch the music video</a></p>
@@ -319,7 +320,7 @@ pages.set(
       },
     ],
     content: `<div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Our games</a><span aria-hidden="true">/</span><span aria-current="page">${esc(K.name)}</span></nav></div>
-    <section class="keepsies-band k-hero wrap" aria-labelledby="keepsies-title"><div class="k-head"><p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">Out now. Try it on the web.</p><h1 id="keepsies-title">${esc(K.name)}<span>Collect &amp; Battle</span></h1><p class="k-hook">${esc(K.hook)}</p></div>${cardFan({ eager: true })}<div class="k-body"><p class="k-lines">A card game you play for keeps. Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>${kFacts}${kSale()}${kActions("hero")}<p class="purchase-note">Set 1 is yours to keep. Pay once for every set to come.</p></div></section>
+    <section class="keepsies-band k-hero wrap" aria-labelledby="keepsies-title"><div class="k-head"><p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">Out now. Try it on the web.</p><h1 id="keepsies-title">${esc(K.name)}<span>Collect &amp; Battle</span></h1><p class="k-hook">${esc(K.hook)}</p></div>${cardFan({ eager: true })}<div class="k-body"><p class="k-lines">A card game you play for keeps. Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>${kFacts}${kActions("hero")}${kSale()}<p class="purchase-note">Set 1 is yours to keep. Pay once for every set to come.</p></div></section>
     ${kVideo()}
     <div class="k-beats wrap">${K.beats.map(kBeat).join("")}</div>
     <section class="details-section wrap"><div class="faq"><h2>Before you play</h2>${K.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div><div class="k-join"><h2 id="join-heading">Get in on the first print.</h2>${kActions("details")}<p class="k-ask">Questions? Email <a href="mailto:support@toyboxes.app?subject=Keepsies">support@toyboxes.app</a>.</p></div></section>
