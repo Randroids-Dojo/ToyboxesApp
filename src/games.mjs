@@ -180,16 +180,6 @@ export const keepsies = {
   // What the Play now links open: the game, tagged so Keepsies can count visits
   // from this site (Measurement's ledger/utm-convention.md). Placement only.
   play: "https://keepsies.toyboxes.app/?utm_source=toyboxes.app&utm_medium=referral&utm_campaign=storefront-web",
-  // The first Google Play sale, Dec 14 to Dec 27, 2026: a price line and a text link below Play now and the badges on the
-  // home page and the Keepsies page. `ends` is the first second after Play's offer ends (7 PM Eastern on Dec 27),
-  // and a steward job checks it against the live listing. A page shows `line` until then and `after` from then
-  // on: the build picks by its own time, and a few lines of script on the page swap a line built before the end.
-  sale: {
-    play: "https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26",
-    ends: "2026-12-28T00:00:00Z",
-    line: "US $1.00 on Google Play until 7 PM ET on Dec 27 (usually US $4.99). Local prices vary.",
-    after: "US $4.99 on Google Play. Local prices vary.",
-  },
   genre: "Collectible card game",
   title: "Keepsies: A Card Game Played for Keeps | Toyboxes",
   description:

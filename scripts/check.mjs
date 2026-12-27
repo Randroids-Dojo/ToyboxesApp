@@ -1,8 +1,6 @@
-import vm from "node:vm";
 import assert from "node:assert/strict";
 import { readFile, readdir, access } from "node:fs/promises";
 import { resolve } from "node:path";
-import { saleScript } from "../src/sale-script.mjs";
 
 const base = process.argv[2];
 const site = "https://toyboxes.app";
@@ -233,96 +231,15 @@ for (const path of ["/games/keepsies/joined/", "/games/keepsies/try-again/"]) {
   assert(html.includes('<meta name="robots" content="noindex">'), `${path}: noindex`);
   assert(!(await load("/sitemap.xml")).includes(path), `${path}: not in the sitemap`);
 }
-// The Play sale (src/games.mjs, keepsies.sale): below Play now and the badges on both pages, its price line (the sale's
-// until 7 PM Eastern on Dec 27, the full price after) and a text link to the listing tagged for the sale.
-{
-  const ends = "2026-12-28T00:00:00Z";
-  const sale = "US $1.00 on Google Play until 7 PM ET on Dec 27 (usually US $4.99). Local prices vary.";
-  const after = "US $4.99 on Google Play. Local prices vary.";
-  const link = '<a class="k-sale-link" href="https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&amp;referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26">Get Keepsies on Google Play</a>';
-  for (const path of ["/", "/games/keepsies/"]) {
-    const html = await load(path);
-    // Play now comes first, so a price line can't push it off the first phone screen.
-    const blocks = [...html.matchAll(/<div class="k-actions"><a class="k-play"(?:(?!<\/div>).)*<\/div>\s*(<div class="k-sale">.*?<\/div>)/gs)];
-    assert.equal(blocks.length, 1, `${path}: one Play sale block, right below Play now and the badges`);
-    assert.equal(html.split('<div class="k-sale">').length - 1, 1, `${path}: no second Play sale block`);
-    const [, block] = blocks[0];
-    const line = block.match(/<p class="k-sale-price" data-ends="([^"]+)" data-after="([^"]+)">([^<]+)<\/p>/);
-    assert(line, `${path}: the sale's price line`);
-    assert.equal(line[1], ends, `${path}: the sale ends at 7 PM Eastern on Dec 27`);
-    assert.equal(unescape(line[2]), after, `${path}: the line after the sale`);
-    // Built before the end: the sale price. Built after: the full price. A live check after the end fails until the
-    // site is built again, since the HTML still holds the sale line (the script fixes it for visitors).
-    assert.equal(unescape(line[3]), Date.now() < Date.parse(ends) ? sale : after, `${path}: the price line for now`);
-    // The swap script sits right after the line (it reads previousElementSibling) and is exactly the trusted copy.
-    assert(block.includes(`</p><script>${saleScript}</script>`), `${path}: the swap script, right after the line`);
-    assert(block.endsWith(`${link}</div>`), `${path}: the Play sale link`);
-  }
-  // Run the trusted swap script (never the fetched one) against a fake page and clock: it must show the full price from
-  // the end on, whether the page loads after the end, stays open across it, or comes back from a hidden tab whose
-  // timers the browser held back. Its timers wait between 0 and a day each.
-  const run = (start, endsAt = ends) => {
-    let clock = start;
-    let timers = [];
-    const listeners = {};
-    const p = { dataset: { ends: endsAt, after }, textContent: sale };
-    const FakeDate = class extends Date {
-      static now() {
-        return clock;
-      }
-    };
-    vm.runInNewContext(saleScript, {
-      document: { currentScript: { previousElementSibling: p } },
-      Date: FakeDate,
-      setTimeout: (fn, ms) => {
-        assert(ms > 0 && ms <= 864e5, `swap script: a timer of ${ms} ms`);
-        timers.push({ fn, at: clock + ms });
-      },
-      addEventListener: (type, fn) => (listeners[type] ??= []).push(fn),
-    });
-    return {
-      p,
-      // Move the clock; with fire, run the timers that are due (and any they set that are due too).
-      to(ms, fire = true) {
-        clock = ms;
-        for (let due, n = 0; fire && (due = timers.filter((t) => t.at <= clock)).length; n++) {
-          assert(n < 100, "swap script: its timers keep firing");
-          timers = timers.filter((t) => t.at > clock);
-          due.forEach((t) => t.fn());
-        }
-      },
-      timers: () => timers.length,
-      emit: (type) => (listeners[type] ?? []).forEach((fn) => fn()),
-    };
-  };
-  const end = Date.parse(ends);
-  const day = 864e5;
-  {
-    const page = run(end + 1);
-    assert.equal(page.p.textContent, after, "swap script: a page loaded after the end shows the full price");
-  }
-  {
-    const page = run(end - 3 * day);
-    assert.equal(page.p.textContent, sale, "swap script: a page loaded before the end shows the sale price");
-    page.to(end - 1);
-    assert.equal(page.p.textContent, sale, "swap script: still the sale price just before the end");
-    page.to(end + 2e3);
-    assert.equal(page.p.textContent, after, "swap script: an open page switches at the end by its timer");
-  }
-  {
-    const page = run(end - day, "not a date");
-    assert.equal(page.timers(), 0, "swap script: no timer for an unreadable end date");
-    assert.equal(page.p.textContent, sale, "swap script: an unreadable end date leaves the line as built");
-  }
-  for (const type of ["visibilitychange", "pageshow"]) {
-    const page = run(end - day);
-    page.to(end + 60e3, false);
-    assert.equal(page.p.textContent, sale, `swap script: timers held back in a hidden tab (${type} case)`);
-    page.emit(type);
-    assert.equal(page.p.textContent, after, `swap script: ${type} after the end shows the full price`);
-  }
-  console.log("PASS the Play sale line and link below Play now and the Keepsies badges");
+// No Android price for Keepsies on either page: Google Play shows it. The download becomes free on a day we can't know when
+// this is built, so a price here would be false from that day.
+for (const path of ["/", "/games/keepsies/"]) {
+  const html = await load(path);
+  assert(!/\$\s?\d|\bUSD\b/.test(html), `${path}: no price`);
+  assert(!/k-sale|play-sale-1|data-ends/.test(html), `${path}: nothing left of the December sale`);
 }
+assert(!/Both Android games/.test(await load("/")), "/: the paid downloads are named, because Keepsies is on Android too");
+console.log("PASS no Android price for Keepsies on the home page or its own page");
 assert(
   (await load("/games/keepsies/")).includes('<p class="purchase-note">On the web, you can play Set 1 before you pay. One payment opens every set, now and to come.</p>'),
   "/games/keepsies/: the pay once promise under the badge",

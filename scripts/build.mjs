@@ -1,6 +1,5 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { games, keepsies, site, developer, playUrl } from "../src/games.mjs";
-import { saleScript } from "../src/sale-script.mjs";
 
 const esc = (value) =>
   String(value).replace(
@@ -33,17 +32,6 @@ const phoneShot = (file, alt) =>
 /** Real card faces fanned out of the sealed pack. Pure CSS motion, all visible without JavaScript. */
 const cardFan = ({ eager = false } = {}) =>
   `<div class="k-stage">${K.fan.map(([file, alt], i) => `<img class="k-card k-card-${i + 1}" src="${kAsset(`${file}.webp`)}" width="360" height="504" alt="${esc(alt)}" ${eager ? "" : 'loading="lazy" '}decoding="async">`).join("")}<img class="k-pack" src="${kAsset("sealed-pack-art.webp")}" width="400" height="622" alt="A sealed Keepsies pack in purple foil with a gold paw print." ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
-/**
- * The Play sale (K.sale): its price line, then a text link to the listing, below Play now and the badges, so Play now
- * stays on the first phone screen. Without
- * JavaScript the line is the one for when the page was built, so the site is rebuilt after the sale ends. The script
- * right after it (src/sale-script.mjs) swaps in the full price once the sale has ended, including in a tab left open
- * across the end.
- */
-const kSale = () => {
-  const line = Date.now() < Date.parse(K.sale.ends) ? K.sale.line : K.sale.after;
-  return `<div class="k-sale"><p class="k-sale-price" data-ends="${esc(K.sale.ends)}" data-after="${esc(K.sale.after)}">${esc(line)}</p><script>${saleScript}</script><a class="k-sale-link" href="${esc(K.sale.play)}">Get Keepsies on Google Play</a></div>`;
-};
 // One App Store badge per page, first in the store lineup.
 const kActions = (placement) => {
   const android = play(K, placement);
@@ -62,7 +50,6 @@ const keepsiesBand = () =>
     <div class="k-body">
       <p class="k-hook">${esc(K.hook)}</p>
       ${kActions("home")}
-      ${kSale()}
       <p class="k-lines">Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>
       ${kFacts}
       <p class="k-links"><a class="k-inside" href="${kPath}">See what’s inside Keepsies</a><a class="k-inside" href="${kPath}#music-video">Watch the music video</a></p>
@@ -242,11 +229,11 @@ pages.set(
   <section class="games-section wrap" id="games" aria-labelledby="games-heading">
     <div class="games-heading">
       <div><h2 id="games-heading">Open a little world.</h2><span>In your browser and on Google Play</span></div>
-      <div class="play-promise"><img src="/favicon.svg" width="92" height="92" alt=""><p>Buy once. Play offline.</p><span>On Android. No ads. No in-app purchases.</span></div>
+      <div class="play-promise"><img src="/favicon.svg" width="92" height="92" alt=""><p>Buy once. Play offline.</p><span>Joker’s Run and Perspective Opus on Android. No ads. No in-app purchases.</span></div>
     </div>
     <div class="game-grid">${games.map(card).join("")}</div>
   </section>
-  <section class="about-strip wrap" aria-labelledby="about-heading"><div><h2 id="about-heading">Made for the love of play.</h2><p>Toyboxes is an independent game label from Randroid LLC. We make small games with a clear idea at their heart: a flight worth mastering, a puzzle worth seeing differently.</p></div><p>Both Android games are paid downloads. After installation, play offline, without ads, in-app purchases or an account.</p></section>
+  <section class="about-strip wrap" aria-labelledby="about-heading"><div><h2 id="about-heading">Made for the love of play.</h2><p>Toyboxes is an independent game label from Randroid LLC. We make small games with a clear idea at their heart: a flight worth mastering, a puzzle worth seeing differently.</p></div><p>Joker’s Run and Perspective Opus are paid downloads on Android. After installation, play them offline, without ads, in-app purchases or an account.</p></section>
   <aside class="town-strip wrap"><div><h2>There’s a whole town, too.</h2><p>Walk around, ride a go-kart and discover browser games in the Toyboxes town.</p></div><a class="button secondary" href="https://toyboxes.games/">Visit toyboxes.games</a></aside>
   <aside class="outgrown-strip wrap" aria-labelledby="outgrown-heading"><div><h2 id="outgrown-heading"><span>You grew up.</span> <span>So did our games.</span></h2><p>Toyboxes Outgrown is our label of original games for teens and adults.</p></div><a class="button outgrown-button" href="https://outgrown.toyboxes.app/">Visit Toyboxes Outgrown</a></aside>`,
   }),
@@ -320,7 +307,7 @@ pages.set(
       },
     ],
     content: `<div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Our games</a><span aria-hidden="true">/</span><span aria-current="page">${esc(K.name)}</span></nav></div>
-    <section class="keepsies-band k-hero wrap" aria-labelledby="keepsies-title"><div class="k-head"><p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">Out now. Try it on the web.</p><h1 id="keepsies-title">${esc(K.name)}<span>Collect &amp; Battle</span></h1><p class="k-hook">${esc(K.hook)}</p></div>${cardFan({ eager: true })}<div class="k-body"><p class="k-lines">A card game you play for keeps. Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>${kFacts}${kActions("hero")}${kSale()}<p class="purchase-note">On the web, you can play Set 1 before you pay. One payment opens every set, now and to come.</p></div></section>
+    <section class="keepsies-band k-hero wrap" aria-labelledby="keepsies-title"><div class="k-head"><p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">Out now. Try it on the web.</p><h1 id="keepsies-title">${esc(K.name)}<span>Collect &amp; Battle</span></h1><p class="k-hook">${esc(K.hook)}</p></div>${cardFan({ eager: true })}<div class="k-body"><p class="k-lines">A card game you play for keeps. Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>${kFacts}${kActions("hero")}<p class="purchase-note">On the web, you can play Set 1 before you pay. One payment opens every set, now and to come.</p></div></section>
     ${kVideo()}
     <div class="k-beats wrap">${K.beats.map(kBeat).join("")}</div>
     <section class="details-section wrap"><div class="faq"><h2>Before you play</h2>${K.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div><div class="k-join"><h2 id="join-heading">Get in on the first print.</h2>${kActions("details")}<p class="k-ask">Questions? Email <a href="mailto:support@toyboxes.app?subject=Keepsies">support@toyboxes.app</a>.</p></div></section>
