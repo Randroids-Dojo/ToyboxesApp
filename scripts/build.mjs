@@ -1,6 +1,5 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import { games, keepsies, site, developer, playUrl } from "../src/games.mjs";
-import { saleScript } from "../src/sale-script.mjs";
 
 const esc = (value) =>
   String(value).replace(
@@ -33,16 +32,6 @@ const phoneShot = (file, alt) =>
 /** Real card faces fanned out of the sealed pack. Pure CSS motion, all visible without JavaScript. */
 const cardFan = ({ eager = false } = {}) =>
   `<div class="k-stage">${K.fan.map(([file, alt], i) => `<img class="k-card k-card-${i + 1}" src="${kAsset(`${file}.webp`)}" width="360" height="504" alt="${esc(alt)}" ${eager ? "" : 'loading="lazy" '}decoding="async">`).join("")}<img class="k-pack" src="${kAsset("sealed-pack-art.webp")}" width="400" height="622" alt="A sealed Keepsies pack in purple foil with a gold paw print." ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"></div>`;
-/**
- * The Play sale (K.sale): its price line, then a text link to the listing, above Play now and the badge. Without
- * JavaScript the line is the one for when the page was built, so the site is rebuilt after the sale ends. The script
- * right after it (src/sale-script.mjs) swaps in the full price once the sale has ended, including in a tab left open
- * across the end.
- */
-const kSale = () => {
-  const line = Date.now() < Date.parse(K.sale.ends) ? K.sale.line : K.sale.after;
-  return `<div class="k-sale"><p class="k-sale-price" data-ends="${esc(K.sale.ends)}" data-after="${esc(K.sale.after)}">${esc(line)}</p><script>${saleScript}</script><a class="k-sale-link" href="${esc(K.sale.play)}">Get Keepsies on Google Play</a></div>`;
-};
 // One App Store badge per page, first in the store lineup.
 const kActions = (placement) => {
   const android = play(K, placement);
@@ -60,7 +49,6 @@ const keepsiesBand = () =>
     ${cardFan({ eager: true })}
     <div class="k-body">
       <p class="k-hook">${esc(K.hook)}</p>
-      ${kSale()}
       ${kActions("home")}
       <p class="k-lines">Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>
       ${kFacts}
@@ -241,11 +229,11 @@ pages.set(
   <section class="games-section wrap" id="games" aria-labelledby="games-heading">
     <div class="games-heading">
       <div><h2 id="games-heading">Open a little world.</h2><span>In your browser and on Google Play</span></div>
-      <div class="play-promise"><img src="/favicon.svg" width="92" height="92" alt=""><p>Buy once. Play offline.</p><span>On Android. No ads. No in-app purchases.</span></div>
+      <div class="play-promise"><img src="/favicon.svg" width="92" height="92" alt=""><p>Buy once. Play offline.</p><span>Joker’s Run and Perspective Opus on Android. No ads. No in-app purchases.</span></div>
     </div>
     <div class="game-grid">${games.map(card).join("")}</div>
   </section>
-  <section class="about-strip wrap" aria-labelledby="about-heading"><div><h2 id="about-heading">Made for the love of play.</h2><p>Toyboxes is an independent game label from Randroid LLC. We make small games with a clear idea at their heart: a flight worth mastering, a puzzle worth seeing differently.</p></div><p>Both Android games are paid downloads. After installation, play offline, without ads, in-app purchases or an account.</p></section>
+  <section class="about-strip wrap" aria-labelledby="about-heading"><div><h2 id="about-heading">Made for the love of play.</h2><p>Toyboxes is an independent game label from Randroid LLC. We make small games with a clear idea at their heart: a flight worth mastering, a puzzle worth seeing differently.</p></div><p>Joker’s Run and Perspective Opus are paid downloads on Android. After installation, play them offline, without ads, in-app purchases or an account.</p></section>
   <aside class="town-strip wrap"><div><h2>There’s a whole town, too.</h2><p>Walk around, ride a go-kart and discover browser games in the Toyboxes town.</p></div><a class="button secondary" href="https://toyboxes.games/">Visit toyboxes.games</a></aside>
   <aside class="outgrown-strip wrap" aria-labelledby="outgrown-heading"><div><h2 id="outgrown-heading"><span>You grew up.</span> <span>So did our games.</span></h2><p>Toyboxes Outgrown is our label of original games for teens and adults.</p></div><a class="button outgrown-button" href="https://outgrown.toyboxes.app/">Visit Toyboxes Outgrown</a></aside>`,
   }),
@@ -319,7 +307,7 @@ pages.set(
       },
     ],
     content: `<div class="wrap"><nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Our games</a><span aria-hidden="true">/</span><span aria-current="page">${esc(K.name)}</span></nav></div>
-    <section class="keepsies-band k-hero wrap" aria-labelledby="keepsies-title"><div class="k-head"><p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">Out now. Try it on the web.</p><h1 id="keepsies-title">${esc(K.name)}<span>Collect &amp; Battle</span></h1><p class="k-hook">${esc(K.hook)}</p></div>${cardFan({ eager: true })}<div class="k-body"><p class="k-lines">A card game you play for keeps. Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>${kFacts}${kSale()}${kActions("hero")}<p class="purchase-note">Set 1 is yours to keep. Pay once for every set to come.</p></div></section>
+    <section class="keepsies-band k-hero wrap" aria-labelledby="keepsies-title"><div class="k-head"><p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">Out now. Try it on the web.</p><h1 id="keepsies-title">${esc(K.name)}<span>Collect &amp; Battle</span></h1><p class="k-hook">${esc(K.hook)}</p></div>${cardFan({ eager: true })}<div class="k-body"><p class="k-lines">A card game you play for keeps. Rip open packs of numbered animal cards. Put three on the line against a friend. Win, and take one of theirs.</p>${kFacts}${kActions("hero")}<p class="purchase-note">On the web, you can play Set 1 before you pay. One payment there opens every set, now and to come.</p></div></section>
     ${kVideo()}
     <div class="k-beats wrap">${K.beats.map(kBeat).join("")}</div>
     <section class="details-section wrap"><div class="faq"><h2>Before you play</h2>${K.faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("")}</div><div class="k-join"><h2 id="join-heading">Get in on the first print.</h2>${kActions("details")}<p class="k-ask">Questions? Email <a href="mailto:support@toyboxes.app?subject=Keepsies">support@toyboxes.app</a>.</p></div></section>
@@ -364,10 +352,10 @@ pages.set(
   "/support/",
   layout({
     path: "/support/",
-    title: "Toyboxes Game Support | Joker’s Run & Perspective Opus",
+    title: "Toyboxes Game Support | Joker’s Run, Perspective Opus & Keepsies",
     description:
-      "Get help with Joker’s Run and Perspective Opus on Android and the web. Contact Toyboxes support, find game privacy policies, and learn about offline play and saved progress.",
-    content: `<section class="prose wrap"><h1>A little help?</h1><p class="lead">We’re here to help with Joker’s Run and Perspective Opus.</p><p>Email <a href="mailto:support@toyboxes.app">support@toyboxes.app</a>. Tell us the game, whether you play on Android or in a browser, your device model, Android version or browser, and what happened. A screenshot and the steps that led to the problem can help.</p><p>Please leave out passwords, payment details and other sensitive information.</p><h2>Choose your game</h2><div class="support-games">${games.map((g) => `<div><h3><a href="${gamePath(g)}">${esc(g.name)}</a></h3><p>${esc(g.genre)}</p><a href="mailto:support@toyboxes.app?subject=${encodeURIComponent(`${g.name} support`)}">Email about ${esc(g.name)}</a><br><a href="${g.privacy}">Game privacy policy</a></div>`).join("")}</div><h2>Playing offline</h2><p>Both Android games work offline after installation. Downloading, reinstalling or updating through Google Play needs an internet connection.</p><h2>Your saved game</h2><p>Game progress, scores and settings are stored on your device. Clearing an app’s storage or uninstalling it can remove that data. Contact us before trying either step if you want help with a problem.</p><h2>Purchases and refunds</h2><p>Purchases are handled by Google Play. See <a href="https://support.google.com/googleplay/answer/2479637">Google Play’s refund help</a> for the available options.</p></section>`,
+      "Get help with Joker’s Run, Perspective Opus and Keepsies. Contact Toyboxes support, find game privacy policies, and learn about offline play, saved games and refunds.",
+    content: `<section class="prose wrap"><h1>A little help?</h1><p class="lead">We’re here to help with Joker’s Run, Perspective Opus and Keepsies.</p><p>Email <a href="mailto:support@toyboxes.app">support@toyboxes.app</a>. Tell us the game, whether you play in an app or in a browser, your device model, its system version or browser, and what happened. A screenshot and the steps that led to the problem can help.</p><p>Please leave out passwords, sign-in codes, payment details and other sensitive information.</p><h2>Choose your game</h2><div class="support-games">${[...games, K].map((g) => `<div><h3><a href="${g === K ? kPath : gamePath(g)}">${esc(g.name)}</a></h3><p>${esc(g.genre)}</p><a href="mailto:support@toyboxes.app?subject=${encodeURIComponent(`${g.name} support`)}">Email about ${esc(g.name)}</a><br><a href="${g.privacy}">Game privacy policy</a></div>`).join("")}</div><h2>Playing offline</h2><p>Joker’s Run and Perspective Opus work offline on Android after installation. Downloading, reinstalling or updating an app needs an internet connection.</p><p>Keepsies works partly offline: once it has synced, you can practice, open the packs you hold and see your Set 1 binder. New packs and matches with friends need a connection.</p><h2>Your saved game</h2><p>In Joker’s Run and Perspective Opus, game progress, scores and settings are stored on your device. Clearing an app’s storage or uninstalling it can remove that data. Contact us before trying either step if you want help with a problem.</p><p>In Keepsies, signing up saves your cards to your account. A guest game closes after 3 days away, and its cards go with it.</p><h2>Purchases and refunds</h2><p>Joker’s Run and Perspective Opus are sold on Google Play. See <a href="https://support.google.com/googleplay/answer/2479637">Google Play’s refund help</a> for the available options.</p><p>Keepsies: if you paid on the web, write to <a href="mailto:support@toyboxes.app?subject=Keepsies%20refund">support@toyboxes.app</a>, or ask Link at <a href="https://support.link.com/">support.link.com</a>. If you live in the EU, Iceland, Liechtenstein, Norway or the UK, you can cancel a web purchase within 14 days of buying, for any reason, and get back everything you paid. If you ask Link, give “cooling off period” as the reason.</p><p>If you paid on Google Play within the last 48 hours, you can ask Google Play for a refund. After that, email support@toyboxes.app. For App Store purchases, ask Apple at <a href="https://reportaproblem.apple.com/">reportaproblem.apple.com</a>.</p></section>`,
   }),
 );
 pages.set(

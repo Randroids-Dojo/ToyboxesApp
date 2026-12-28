@@ -5,6 +5,18 @@
   "buildCommand": "npm run build && npm run check",
   "outputDirectory": "dist",
   "trailingSlash": true,
+  "redirects": [
+    {
+      "source": "/keepsies{/}?",
+      "destination": "/games/keepsies/",
+      "permanent": false
+    },
+    {
+      "source": "/Keepsies{/}?",
+      "destination": "/games/keepsies/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

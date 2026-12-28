@@ -177,23 +177,14 @@ export const keepsies = {
   package: "app.toyboxes.keepsies",
   appStore: "https://apps.apple.com/us/app/keepsies-collect-battle/id6847447649",
   browser: "https://keepsies.toyboxes.app/",
+  privacy: "https://keepsies.toyboxes.app/terms/privacy",
   // What the Play now links open: the game, tagged so Keepsies can count visits
   // from this site (Measurement's ledger/utm-convention.md). Placement only.
   play: "https://keepsies.toyboxes.app/?utm_source=toyboxes.app&utm_medium=referral&utm_campaign=storefront-web",
-  // The first Google Play sale, Dec 14 to Dec 27, 2026: a price line and a text link above the badge on the
-  // home page and the Keepsies page. `ends` is the first second after Play's offer ends (7 PM Eastern on Dec 27),
-  // and a steward job checks it against the live listing. A page shows `line` until then and `after` from then
-  // on: the build picks by its own time, and a few lines of script on the page swap a line built before the end.
-  sale: {
-    play: "https://play.google.com/store/apps/details?id=app.toyboxes.keepsies&referrer=utm_source%3Dtoyboxes.app%26utm_medium%3Dreferral%26utm_campaign%3Dplay-sale-1-dec26",
-    ends: "2026-12-28T00:00:00Z",
-    line: "US $1.00 on Google Play until 7 PM ET on Dec 27 (usually US $4.99). Local prices vary.",
-    after: "US $4.99 on Google Play. Local prices vary.",
-  },
   genre: "Collectible card game",
   title: "Keepsies: A Card Game Played for Keeps | Toyboxes",
   description:
-    "Rip open packs of numbered animal cards, put three on the line against a friend and take one of theirs for keeps. Try it now on the web or get it on Google Play. Set 1 is yours to keep. Pay once for every set to come.",
+    "Rip open packs of numbered animal cards, put three on the line against a friend and take one of theirs for keeps. Try it now on the web or get it on Google Play. On the web, you can play Set 1 before you pay. One payment there opens every set, now and to come.",
   hook: "Play for keeps.",
   icon: "icon-512.png",
   // The launch music video on Randroid's Dojo. The page shows its YouTube thumbnail, kept on this site.
@@ -214,19 +205,17 @@ export const keepsies = {
     ["card-panda-cub", "Panda Cub, a blue ultra rare card with power 79."],
   ],
   facts: ["100 animals plus 20 secret rares", "Made for your phone"],
-  // Trailer beats for the game page: [id, heading, lines, shots [file, caption, alt]]
+  // Trailer beats for the game page, the card at stake first and how a round works last:
+  // [id, heading, lines, shots [file, caption, alt]]
   beats: [
     [
-      "rip",
-      "Rip it open.",
+      "keeps",
+      "Winner picks one. For keeps.",
       [
-        "Ten cards a pack. Rarest last.",
-        "Swipe the seal and turn them over one by one. The last card waits face down until you flip it.",
+        "Challenge a friend. You each play three cards.",
+        "Whoever loses shuffles their three cards face down, and the winner takes one, blind. That card is theirs now, and its story goes with it.",
       ],
-      [
-        ["sealed-pack", "A sealed pack, ready to open.", "A sealed purple and gold Keepsies pack with the hint: swipe across the top to open, or tap the pack."],
-        ["last-card", "The last card: a Peacock, rare.", "A Peacock card, a blue rare with power 66, turned over as the last card of the pack."],
-      ],
+      [["pick-one", "The face-down pick, from the practice bot.", "Pick your prize: the practice bot's three cards shuffled face down, waiting for a tap."]],
     ],
     [
       "copy",
@@ -251,10 +240,22 @@ export const keepsies = {
       [["binder", "Your binder, page by page.", "The catalog binder: 34 of 100 collected, with collected cards in their pockets and the rest as numbered silhouettes."]],
     ],
     [
+      "rip",
+      "Rip it open.",
+      [
+        "Ten cards a pack. Rarest last.",
+        "Swipe the seal and turn them over one by one. The last card waits face down until you flip it.",
+      ],
+      [
+        ["sealed-pack", "A sealed pack, ready to open.", "A sealed purple and gold Keepsies pack with the hint: swipe across the top to open, or tap the pack."],
+        ["last-card", "The last card: a Peacock, rare.", "A Peacock card, a blue rare with power 66, turned over as the last card of the pack."],
+      ],
+    ],
+    [
       "battle",
       "Three cards. Three rounds. Your order.",
       [
-        "Pick three cards and the round each one fights in, under a power cap.",
+        "Pick three cards and the round each one fights in, under a power cap. Lineups stay hidden until the replay.",
         "Red beats Yellow. Yellow beats Blue. Blue beats Red. Get beaten on color and your card loses some of its strength.",
         "Win a round and your card gets a little weaker. Lose one and it comes back a little stronger. No card stays on top for long.",
       ],
@@ -263,32 +264,23 @@ export const keepsies = {
         ["color-defense", "Color defense: Red beats Yellow.", "A round in progress: Red beats Yellow, so the bot's card loses a share of its strength and drops to 60 against Pygmy Hippo Calf's 61."],
       ],
     ],
-    [
-      "keeps",
-      "Winner picks one. For keeps.",
-      [
-        "Challenge a friend. Lineups stay hidden until the replay.",
-        "Whoever loses shuffles their three cards face down, and the winner takes one, blind. That card is theirs now, and its story goes with it.",
-      ],
-      [["pick-one", "The face-down pick, from the practice bot.", "Pick your prize: the practice bot's three cards shuffled face down, waiting for a tap."]],
-    ],
   ],
   faqs: [
     [
       "Where can I play?",
-      "In your web browser at keepsies.toyboxes.app, or in the Android app from Google Play.",
+      "In your web browser at keepsies.toyboxes.app, or in the app from Google Play or the App Store.",
     ],
     [
       "Are there ads or in-app purchases?",
-      "No ads, and nothing else to buy. Set 1 is yours to keep. Pay once for every set to come.",
+      "No ads. On the web, you can play Set 1 before you pay. One payment there opens every set, now and to come. If a store charges for the app, that is a separate purchase. No pack or card is sold separately.",
     ],
     [
       "What do I need to play?",
-      "A phone and its web browser, or the Android app. Players must be 13 or older. To challenge friends, you verify your phone number once.",
+      "A phone and its web browser, or the app. Players must be 13 or older. To challenge friends, you verify your phone number once.",
     ],
     [
       "Can I trade cards?",
-      "Not at launch. Matches are the only way cards change hands, so every card you win is one you earned.",
+      "No. Players can’t trade or sell cards. To get a friend’s card, beat them in a challenge.",
     ],
   ],
 };

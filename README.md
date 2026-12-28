@@ -35,7 +35,7 @@ Open http://localhost:5218. Rebuild after editing templates or content. `npm run
 - `docs/ASSETS.md`: image provenance and licenses.
 - `docs/DISCOVERY.md`: discovery setup and measurement follow-up.
 
-Do not add a game to the catalog until its package identity, public listing, claims, screenshots and support details are verified. Keep prices on Google Play so regional pricing stays accurate. During a Play sale, `keepsies.sale` in `src/games.mjs` puts a US price line (with "Local prices vary.") and a sale-tagged Play link above Keepsies' badge on the home page and the Keepsies page. The HTML contains the price at build time. A script switches to the regular price at `ends`, including in tabs left open. Rebuild main once after `ends` so visitors without JavaScript and crawlers see the current price too. The first sale ends at 00:00 UTC on December 28, 2026. The rebuild is booked for 00:01 UTC that day.
+Do not add a game to the catalog until its package identity, public listing, claims, screenshots and support details are verified. Keep prices on Google Play so regional pricing stays accurate. The Keepsies pages name no Android price at all, and `npm run check` holds them to that. For a sale, bring back the dated line from the history of `src/sale-script.mjs`.
 
 ## Keepsies waitlist
 
