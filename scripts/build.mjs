@@ -1,5 +1,5 @@
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
-import { games, keepsies, site, developer, playUrl } from "../src/games.mjs";
+import { games, keepsies, site, playUrl } from "../src/games.mjs";
 
 const esc = (value) =>
   String(value).replace(
@@ -107,7 +107,7 @@ const organization = {
   url: `${site}/`,
   logo: `${site}/assets/toyboxes-icon.png`,
   email: "support@toyboxes.app",
-  sameAs: [developer, "https://toyboxes.games/"],
+  sameAs: ["https://toyboxes.games/"],
 };
 const gameSchema = (g) => ({
   "@type": ["VideoGame", "MobileApplication"],
@@ -170,12 +170,12 @@ function layout({
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header wrap">
     <a class="brand" href="/" aria-label="Toyboxes home"><img src="/favicon.svg" width="44" height="44" alt=""><span>Toyboxes</span></a>
-    <nav aria-label="Main navigation"><a href="/#games">Our games</a><a href="/support/"${path === "/support/" ? ' aria-current="page"' : ""}>Support</a><a class="town-nav" href="https://toyboxes.games/">Visit the town <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></nav>
+    <nav aria-label="Main navigation"><a href="/#keepsies">Our games</a><a href="/support/"${path === "/support/" ? ' aria-current="page"' : ""}>Support</a><a class="town-nav" href="https://toyboxes.games/">Visit the town <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10"/></svg></a></nav>
   </header>
   <main id="main" tabindex="-1">${content}</main>
   <footer class="site-footer wrap">
     <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""><span>Toyboxes</span></a><p>Little worlds, made to be played.</p><small>© ${new Date().getUTCFullYear()} Randroid LLC</small>${path === "/" || path === "/games/keepsies/" ? '<br><small>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</small>' : ""}</div>
-    <nav aria-label="Footer navigation"><a href="${developer}">Toyboxes on Google Play</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://toyboxes.games/">Toyboxes town</a><a href="https://outgrown.toyboxes.app/">Toyboxes Outgrown, for teens and adults</a></nav>
+    <nav aria-label="Footer navigation"><a href="/#keepsies">Our games</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://toyboxes.games/">Toyboxes town</a><a href="https://outgrown.toyboxes.app/">Toyboxes Outgrown, for teens and adults</a></nav>
   </footer>
 </body>
 </html>`;

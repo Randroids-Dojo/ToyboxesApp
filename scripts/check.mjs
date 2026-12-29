@@ -179,6 +179,23 @@ if (!base) {
   console.log("PASS web versions linked on toyboxes.app, not vercel.app");
 }
 
+// Shared navigation begins at the first game. The Keepsies page also points
+// readers straight to the remaining games below it.
+for (const path of [...routes, ...(!base ? ["/404.html"] : [])]) {
+  const html = await load(path);
+  for (const label of ["Main", "Footer"]) {
+    assert(html.includes(`<nav aria-label="${label} navigation"><a href="/#keepsies">Our games</a>`), `${path}: ${label} starts at the first game`);
+  }
+  assert(!html.includes("play.google.com/store/apps/developer?id=Toyboxes"), `${path}: retired developer listing`);
+  if (path === "/") {
+    const first = html.indexOf('id="keepsies"');
+    assert(first >= 0 && first < html.indexOf('id="games"'), "Keepsies precedes the other games");
+  }
+  if (path === "/games/keepsies/") {
+    assert.equal(html.match(/href="\/#games"/g)?.length, 2, "Both links to the remaining games stay in place");
+  }
+}
+
 // Older players are pointed to the Toyboxes Outgrown site (owner, 2026-12-15), from the home page and every footer.
 // Legal: "Outgrown" is never used alone and never next to "Link"; the site's own address doesn't count as label text.
 for (const path of routes) {
