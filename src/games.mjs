@@ -1,6 +1,4 @@
 export const site = "https://toyboxes.app";
-export const developer =
-  "https://play.google.com/store/apps/developer?id=Toyboxes";
 export const games = [
   {
     slug: "jokers-run",
