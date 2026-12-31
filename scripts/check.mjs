@@ -217,6 +217,12 @@ for (const path of routes) {
   const html = await load(path);
   const expected = path === "/" || path === "/games/keepsies/" ? 1 : 0;
   assert.equal(html.split("https://apps.apple.com/").length - 1, expected, path);
+  const credit = "iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries.";
+  assert.equal(html.split(credit).length - 1, path === "/" ? 1 : 0, path);
+  if (path === "/") {
+    assert(html.includes("In Keepsies, win a friend's card or lose yours.<br>Chase the ace or change your perspective."));
+    assert(html.includes(">On iPhone and iPad</p>"));
+  }
   assert.equal(html.includes("Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries."), expected === 1, path);
   if (expected) assert(html.includes(`<span class="k-stores">${apple}<a class="play-link"`), path);
 }
