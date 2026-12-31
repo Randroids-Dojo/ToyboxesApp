@@ -218,10 +218,16 @@ for (const path of routes) {
   const expected = path === "/" || path === "/games/keepsies/" ? 1 : 0;
   assert.equal(html.split("https://apps.apple.com/").length - 1, expected, path);
   const credit = "iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries.";
-  assert.equal(html.split(credit).length - 1, path === "/" ? 1 : 0, path);
+  assert(!html.includes(credit), path);
   if (path === "/") {
     assert(html.includes("In Keepsies, win a friend's card or lose yours.<br>Chase the ace or change your perspective."));
-    assert(html.includes(">On iPhone and iPad</p>"));
+    assert(html.includes(">New from Toyboxes</p>"));
+    assert(!html.includes("On iPhone and iPad"));
+    const description = "In Keepsies, win a friend&#39;s card or lose yours. Play in your browser. Fly through a canyon in Joker’s Run or turn a page into a 3D stage in Perspective Opus.";
+    for (const attribute of ['name="description"', 'property="og:description"']) {
+      assert.equal(html.split(`<meta ${attribute} `).length, 2, attribute);
+      assert(html.includes(`<meta ${attribute} content="${description}">`), attribute);
+    }
   }
   assert.equal(html.includes("Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries."), expected === 1, path);
   if (expected) assert(html.includes(`<span class="k-stores">${apple}<a class="play-link"`), path);
