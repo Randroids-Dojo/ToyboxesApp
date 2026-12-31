@@ -43,7 +43,7 @@ const kFacts = `<ul class="k-facts">${K.facts.map((f) => `<li>${esc(f)}</li>`).j
 const keepsiesBand = () =>
   `<section class="keepsies-band wrap" id="keepsies" aria-labelledby="keepsies-heading">
     <div class="k-head">
-      <p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">On iPhone and iPad</p>
+      <p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">New from Toyboxes</p>
       <h2 id="keepsies-heading"><a href="${kPath}">Keepsies</a></h2>
     </div>
     ${cardFan({ eager: true })}
@@ -141,9 +141,8 @@ function layout({
   bodyClass = "",
   noindex = false,
 }) {
-  const deviceCredit = path === "/" ? " iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries." : "";
   const appleCredit = path === "/" || path === "/games/keepsies/"
-    ? `<br><small>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.${deviceCredit}</small>`
+    ? `<br><small>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</small>`
     : "";
   return `<!doctype html>
 <html lang="en">
@@ -204,7 +203,7 @@ pages.set(
     path: "/",
     title: "Toyboxes | Original Games. No Ads. Just Play.",
     description:
-      "Discover Toyboxes games for your web browser and Android: Joker’s Run arcade air combat and Perspective Opus, a musical 2D/3D puzzle platformer. Play in your browser, or buy once and play offline on Android. No ads or in-app purchases. Keepsies, a card game played for keeps, is out now.",
+      "In Keepsies, win a friend's card or lose yours. Play in your browser. Fly through a canyon in Joker’s Run or turn a page into a 3D stage in Perspective Opus.",
     schema: [
       {
         "@type": "WebSite",
