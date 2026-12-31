@@ -5,6 +5,12 @@
   font-style: normal;
   font-display: swap;
 }
+/* Match the width of the Keepsies title while the display face loads. */
+@font-face {
+  font-family: "Keepsies fallback";
+  src: local("Arial"), local("Roboto");
+  size-adjust: 88%;
+}
 @font-face {
   font-family: Atkinson;
   src: url("/assets/fonts/atkinson-hyperlegible-next.woff2") format("woff2");
@@ -825,6 +831,8 @@ main:focus {
     display: none !important;
   }
   .home-page .site-header {
+    /* Leave enough room for the fallback wordmark before Lilita loads. */
+    min-width: min(296px, 100% - 24px);
     min-height: 68px;
     padding-block: 10px;
   }
@@ -1337,6 +1345,9 @@ main:focus {
   /* Keep the pack shadow behind the hook. */
   isolation: isolate;
 }
+.home-page .k-eyebrow {
+  letter-spacing: normal;
+}
 .home-page .k-eyebrow img {
   width: 34px;
   height: 34px;
@@ -1604,8 +1615,22 @@ main:focus {
   }
 }
 @media (max-width: 760px) {
+  /* Keep long words inside the grid when visitors enlarge text. */
+  .home-page {
+    overflow-wrap: anywhere;
+  }
+  /* Gradually restore phone spacing as height grows from 600 to 800px.
+     A hard breakpoint can move the store links into the Play now target. */
+  .home-page .home-intro {
+    padding-block: clamp(0px, 6svh - 36px, 12px) clamp(6px, 8svh - 42px, 22px);
+    gap: clamp(4px, 4svh - 20px, 12px);
+  }
+  .home-page .home-intro h1 {
+    font-size: min(max(24px, 12.5svh - 47px), clamp(38px, 12.5vw, 58px));
+  }
   .home-page .keepsies-band {
     padding: 20px 18px 16px;
+    padding-top: clamp(8px, 6svh - 28px, 20px);
     margin-bottom: 40px;
     text-align: center;
   }
@@ -1627,6 +1652,7 @@ main:focus {
     border-radius: 13px;
   }
   .home-page .keepsies-band h2 {
+    font-family: Lilita, "Keepsies fallback", sans-serif;
     margin-top: 0;
     font-size: 50px;
   }
@@ -1685,6 +1711,9 @@ main:focus {
   }
 }
 @media (max-width: 380px) {
+  .home-page .k-head {
+    padding-left: 72px;
+  }
   .home-page .site-header .brand span {
     font-size: 23px;
   }

@@ -43,7 +43,7 @@ const kFacts = `<ul class="k-facts">${K.facts.map((f) => `<li>${esc(f)}</li>`).j
 const keepsiesBand = () =>
   `<section class="keepsies-band wrap" id="keepsies" aria-labelledby="keepsies-heading">
     <div class="k-head">
-      <p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">New from Toyboxes</p>
+      <p class="k-eyebrow"><img src="${kAsset(K.icon)}" width="44" height="44" alt="">On iPhone and iPad</p>
       <h2 id="keepsies-heading"><a href="${kPath}">Keepsies</a></h2>
     </div>
     ${cardFan({ eager: true })}
@@ -141,6 +141,10 @@ function layout({
   bodyClass = "",
   noindex = false,
 }) {
+  const deviceCredit = path === "/" ? " iPhone and iPad are trademarks of Apple Inc., registered in the U.S. and other countries." : "";
+  const appleCredit = path === "/" || path === "/games/keepsies/"
+    ? `<br><small>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.${deviceCredit}</small>`
+    : "";
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -174,7 +178,7 @@ function layout({
   </header>
   <main id="main" tabindex="-1">${content}</main>
   <footer class="site-footer wrap">
-    <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""><span>Toyboxes</span></a><p>Little worlds, made to be played.</p><small>© ${new Date().getUTCFullYear()} Randroid LLC</small>${path === "/" || path === "/games/keepsies/" ? '<br><small>Apple, the Apple logo and App Store are trademarks of Apple Inc., registered in the U.S. and other countries.</small>' : ""}</div>
+    <div><a class="brand" href="/"><img src="/favicon.svg" width="34" height="34" alt=""><span>Toyboxes</span></a><p>Little worlds, made to be played.</p><small>© ${new Date().getUTCFullYear()} Randroid LLC</small>${appleCredit}</div>
     <nav aria-label="Footer navigation"><a href="/#keepsies">Our games</a><a href="/support/">Support</a><a href="/privacy/">Privacy</a><a href="https://toyboxes.games/">Toyboxes town</a><a href="https://outgrown.toyboxes.app/">Toyboxes Outgrown, for teens and adults</a></nav>
   </footer>
 </body>
@@ -223,7 +227,7 @@ pages.set(
     bodyClass: "home-page",
     content: `<section class="home-intro wrap">
     <h1>Little worlds.<br>Big adventures.</h1>
-    <p class="intro-copy">Original games from Toyboxes, in your browser and on Android.<br>Chase the ace or change your perspective.</p>
+    <p class="intro-copy">In Keepsies, win a friend's card or lose yours.<br>Chase the ace or change your perspective.</p>
   </section>
   ${keepsiesBand()}
   <section class="games-section wrap" id="games" aria-labelledby="games-heading">
